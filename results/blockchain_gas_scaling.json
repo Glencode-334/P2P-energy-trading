@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "windowSize": 1,
+      "gasUsed": 80672
+    },
+    {
+      "windowSize": 5,
+      "gasUsed": 109048
+    },
+    {
+      "windowSize": 10,
+      "gasUsed": 144530
+    },
+    {
+      "windowSize": 20,
+      "gasUsed": 215470
+    },
+    {
+      "windowSize": 50,
+      "gasUsed": 428290
+    },
+    {
+      "windowSize": 100,
+      "gasUsed": 782990
+    }
+  ],
+  "fit": {
+    "intercept": 73583.1305785124,
+    "slope": 7094.092561983471
+  }
+}

@@ -1,0 +1,789 @@
+{
+  "thresholds": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "subscription_fraction": 1.0,
+  "max_snapshot": {
+    "label": "max-sweep",
+    "day": 8,
+    "hour": 17,
+    "per_bus_scores": {
+      "3": 0.7537142974050429,
+      "4": 0.007613556135849017,
+      "5": 0.04052654174648178,
+      "6": 0.767799529028857,
+      "8": 0.0034250937097780464,
+      "9": 0.013926436572008583,
+      "10": 0.8004047513148147,
+      "11": 0.001272060476228494
+    },
+    "msb_grid_reference": {
+      "converged": true,
+      "error": null,
+      "n_bus": 15,
+      "n_line": 15,
+      "n_trafo": 2,
+      "n_load": 18,
+      "n_sgen": 9,
+      "vm_pu_limits": [
+        0.95,
+        1.05
+      ],
+      "vm_pu_min": 0.9443617283473774,
+      "vm_pu_max": 1.03,
+      "vm_pu_mean": 0.967247357437086,
+      "voltage_violations_under": 9,
+      "voltage_violations_over": 0,
+      "worst_undervoltage_pu": 0.9443617283473774,
+      "worst_overvoltage_pu": null,
+      "line_loading_pct_min": 0.037286542181402114,
+      "line_loading_pct_max": 65.17845390560448,
+      "line_loading_pct_mean": 22.208821303783957,
+      "line_overload_count": 0,
+      "trafo_loading_pct_min": 84.6980475455925,
+      "trafo_loading_pct_max": 94.65058800725397,
+      "trafo_loading_pct_mean": 89.67431777642324,
+      "trafo_overload_count": 0,
+      "total_load_mw": 44.742149999999995,
+      "total_sgen_mw": 1.5155124716884711,
+      "voltage_violation_magnitude_jv": 0.0001323436836883981,
+      "total_losses_mw": 0.17696198981548295,
+      "total_losses_kWh_per_hour": 176.96198981548295
+    },
+    "per_threshold": {
+      "0.3": {
+        "threshold": 0.3,
+        "accepted_buses": [
+          3,
+          6,
+          10
+        ],
+        "rejected_buses": [
+          4,
+          5,
+          8,
+          9,
+          11
+        ],
+        "rejected_offered_kWh": 9.330694187137102,
+        "settlement": {
+          "Policy2_fulfillment": 0.39850370885307357,
+          "Policy3_fulfillment": 0.39850370885307357,
+          "Policy2_unmet_kWh": 9.330694187137102,
+          "reassigned_kWh": 0
+        },
+        "physical": {
+          "converged": true,
+          "error": null,
+          "n_bus": 15,
+          "n_line": 15,
+          "n_trafo": 2,
+          "n_load": 18,
+          "n_sgen": 9,
+          "vm_pu_limits": [
+            0.95,
+            1.05
+          ],
+          "vm_pu_min": 0.944237956526001,
+          "vm_pu_max": 1.03,
+          "vm_pu_mean": 0.9671726113380277,
+          "voltage_violations_under": 9,
+          "voltage_violations_over": 0,
+          "worst_undervoltage_pu": 0.944237956526001,
+          "worst_overvoltage_pu": null,
+          "line_loading_pct_min": 0.037286542181402114,
+          "line_loading_pct_max": 65.3648542752671,
+          "line_loading_pct_mean": 22.257808663710183,
+          "line_overload_count": 0,
+          "trafo_loading_pct_min": 84.6980475455925,
+          "trafo_loading_pct_max": 94.691156823069,
+          "trafo_loading_pct_mean": 89.69460218433075,
+          "trafo_overload_count": 0,
+          "total_load_mw": 44.742149999999995,
+          "total_sgen_mw": 1.506181777501334,
+          "voltage_violation_magnitude_jv": 0.00013963279259704623,
+          "total_losses_mw": 0.17758844007875102,
+          "total_losses_kWh_per_hour": 177.588440078751
+        },
+        "invariants": {
+          "p0_decisions_equal_p2_decisions": true,
+          "p2_ledger_equal_p3_ledger": true,
+          "grid_metrics_policy2_equal_policy3": true,
+          "policy2_equals_msb_grid": null
+        }
+      },
+      "0.4": {
+        "threshold": 0.4,
+        "accepted_buses": [
+          3,
+          6,
+          10
+        ],
+        "rejected_buses": [
+          4,
+          5,
+          8,
+          9,
+          11
+        ],
+        "rejected_offered_kWh": 9.330694187137102,
+        "settlement": {
+          "Policy2_fulfillment": 0.39850370885307357,
+          "Policy3_fulfillment": 0.39850370885307357,
+          "Policy2_unmet_kWh": 9.330694187137102,
+          "reassigned_kWh": 0
+        },
+        "physical": {
+          "converged": true,
+          "error": null,
+          "n_bus": 15,
+          "n_line": 15,
+          "n_trafo": 2,
+          "n_load": 18,
+          "n_sgen": 9,
+          "vm_pu_limits": [
+            0.95,
+            1.05
+          ],
+          "vm_pu_min": 0.944237956526001,
+          "vm_pu_max": 1.03,
+          "vm_pu_mean": 0.9671726113380277,
+          "voltage_violations_under": 9,
+          "voltage_violations_over": 0,
+          "worst_undervoltage_pu": 0.944237956526001,
+          "worst_overvoltage_pu": null,
+          "line_loading_pct_min": 0.037286542181402114,
+          "line_loading_pct_max": 65.3648542752671,
+          "line_loading_pct_mean": 22.257808663710183,
+          "line_overload_count": 0,
+          "trafo_loading_pct_min": 84.6980475455925,
+          "trafo_loading_pct_max": 94.691156823069,
+          "trafo_loading_pct_mean": 89.69460218433075,
+          "trafo_overload_count": 0,
+          "total_load_mw": 44.742149999999995,
+          "total_sgen_mw": 1.506181777501334,
+          "voltage_violation_magnitude_jv": 0.00013963279259704623,
+          "total_losses_mw": 0.17758844007875102,
+          "total_losses_kWh_per_hour": 177.588440078751
+        },
+        "invariants": {
+          "p0_decisions_equal_p2_decisions": true,
+          "p2_ledger_equal_p3_ledger": true,
+          "grid_metrics_policy2_equal_policy3": true,
+          "policy2_equals_msb_grid": null
+        }
+      },
+      "0.5": {
+        "threshold": 0.5,
+        "accepted_buses": [
+          3,
+          6,
+          10
+        ],
+        "rejected_buses": [
+          4,
+          5,
+          8,
+          9,
+          11
+        ],
+        "rejected_offered_kWh": 9.330694187137102,
+        "settlement": {
+          "Policy2_fulfillment": 0.39850370885307357,
+          "Policy3_fulfillment": 0.39850370885307357,
+          "Policy2_unmet_kWh": 9.330694187137102,
+          "reassigned_kWh": 0
+        },
+        "physical": {
+          "converged": true,
+          "error": null,
+          "n_bus": 15,
+          "n_line": 15,
+          "n_trafo": 2,
+          "n_load": 18,
+          "n_sgen": 9,
+          "vm_pu_limits": [
+            0.95,
+            1.05
+          ],
+          "vm_pu_min": 0.944237956526001,
+          "vm_pu_max": 1.03,
+          "vm_pu_mean": 0.9671726113380277,
+          "voltage_violations_under": 9,
+          "voltage_violations_over": 0,
+          "worst_undervoltage_pu": 0.944237956526001,
+          "worst_overvoltage_pu": null,
+          "line_loading_pct_min": 0.037286542181402114,
+          "line_loading_pct_max": 65.3648542752671,
+          "line_loading_pct_mean": 22.257808663710183,
+          "line_overload_count": 0,
+          "trafo_loading_pct_min": 84.6980475455925,
+          "trafo_loading_pct_max": 94.691156823069,
+          "trafo_loading_pct_mean": 89.69460218433075,
+          "trafo_overload_count": 0,
+          "total_load_mw": 44.742149999999995,
+          "total_sgen_mw": 1.506181777501334,
+          "voltage_violation_magnitude_jv": 0.00013963279259704623,
+          "total_losses_mw": 0.17758844007875102,
+          "total_losses_kWh_per_hour": 177.588440078751
+        },
+        "invariants": {
+          "p0_decisions_equal_p2_decisions": true,
+          "p2_ledger_equal_p3_ledger": true,
+          "grid_metrics_policy2_equal_policy3": true,
+          "policy2_equals_msb_grid": null
+        }
+      },
+      "0.6": {
+        "threshold": 0.6,
+        "accepted_buses": [
+          3,
+          6,
+          10
+        ],
+        "rejected_buses": [
+          4,
+          5,
+          8,
+          9,
+          11
+        ],
+        "rejected_offered_kWh": 9.330694187137102,
+        "settlement": {
+          "Policy2_fulfillment": 0.39850370885307357,
+          "Policy3_fulfillment": 0.39850370885307357,
+          "Policy2_unmet_kWh": 9.330694187137102,
+          "reassigned_kWh": 0
+        },
+        "physical": {
+          "converged": true,
+          "error": null,
+          "n_bus": 15,
+          "n_line": 15,
+          "n_trafo": 2,
+          "n_load": 18,
+          "n_sgen": 9,
+          "vm_pu_limits": [
+            0.95,
+            1.05
+          ],
+          "vm_pu_min": 0.944237956526001,
+          "vm_pu_max": 1.03,
+          "vm_pu_mean": 0.9671726113380277,
+          "voltage_violations_under": 9,
+          "voltage_violations_over": 0,
+          "worst_undervoltage_pu": 0.944237956526001,
+          "worst_overvoltage_pu": null,
+          "line_loading_pct_min": 0.037286542181402114,
+          "line_loading_pct_max": 65.3648542752671,
+          "line_loading_pct_mean": 22.257808663710183,
+          "line_overload_count": 0,
+          "trafo_loading_pct_min": 84.6980475455925,
+          "trafo_loading_pct_max": 94.691156823069,
+          "trafo_loading_pct_mean": 89.69460218433075,
+          "trafo_overload_count": 0,
+          "total_load_mw": 44.742149999999995,
+          "total_sgen_mw": 1.506181777501334,
+          "voltage_violation_magnitude_jv": 0.00013963279259704623,
+          "total_losses_mw": 0.17758844007875102,
+          "total_losses_kWh_per_hour": 177.588440078751
+        },
+        "invariants": {
+          "p0_decisions_equal_p2_decisions": true,
+          "p2_ledger_equal_p3_ledger": true,
+          "grid_metrics_policy2_equal_policy3": true,
+          "policy2_equals_msb_grid": null
+        }
+      },
+      "0.7": {
+        "threshold": 0.7,
+        "accepted_buses": [
+          3,
+          6,
+          10
+        ],
+        "rejected_buses": [
+          4,
+          5,
+          8,
+          9,
+          11
+        ],
+        "rejected_offered_kWh": 9.330694187137102,
+        "settlement": {
+          "Policy2_fulfillment": 0.39850370885307357,
+          "Policy3_fulfillment": 0.39850370885307357,
+          "Policy2_unmet_kWh": 9.330694187137102,
+          "reassigned_kWh": 0
+        },
+        "physical": {
+          "converged": true,
+          "error": null,
+          "n_bus": 15,
+          "n_line": 15,
+          "n_trafo": 2,
+          "n_load": 18,
+          "n_sgen": 9,
+          "vm_pu_limits": [
+            0.95,
+            1.05
+          ],
+          "vm_pu_min": 0.944237956526001,
+          "vm_pu_max": 1.03,
+          "vm_pu_mean": 0.9671726113380277,
+          "voltage_violations_under": 9,
+          "voltage_violations_over": 0,
+          "worst_undervoltage_pu": 0.944237956526001,
+          "worst_overvoltage_pu": null,
+          "line_loading_pct_min": 0.037286542181402114,
+          "line_loading_pct_max": 65.3648542752671,
+          "line_loading_pct_mean": 22.257808663710183,
+          "line_overload_count": 0,
+          "trafo_loading_pct_min": 84.6980475455925,
+          "trafo_loading_pct_max": 94.691156823069,
+          "trafo_loading_pct_mean": 89.69460218433075,
+          "trafo_overload_count": 0,
+          "total_load_mw": 44.742149999999995,
+          "total_sgen_mw": 1.506181777501334,
+          "voltage_violation_magnitude_jv": 0.00013963279259704623,
+          "total_losses_mw": 0.17758844007875102,
+          "total_losses_kWh_per_hour": 177.588440078751
+        },
+        "invariants": {
+          "p0_decisions_equal_p2_decisions": true,
+          "p2_ledger_equal_p3_ledger": true,
+          "grid_metrics_policy2_equal_policy3": true,
+          "policy2_equals_msb_grid": null
+        }
+      }
+    },
+    "decision_transitions": [
+      {
+        "from_threshold": 0.3,
+        "to_threshold": 0.4,
+        "decisions_identical": true,
+        "buses_that_flipped": [],
+        "physical_outcome_identical": true,
+        "note": "decisions unchanged -- identical physical outcome is EXPECTED by construction, reported as redundant confirmation, not independent evidence"
+      },
+      {
+        "from_threshold": 0.4,
+        "to_threshold": 0.5,
+        "decisions_identical": true,
+        "buses_that_flipped": [],
+        "physical_outcome_identical": true,
+        "note": "decisions unchanged -- identical physical outcome is EXPECTED by construction, reported as redundant confirmation, not independent evidence"
+      },
+      {
+        "from_threshold": 0.5,
+        "to_threshold": 0.6,
+        "decisions_identical": true,
+        "buses_that_flipped": [],
+        "physical_outcome_identical": true,
+        "note": "decisions unchanged -- identical physical outcome is EXPECTED by construction, reported as redundant confirmation, not independent evidence"
+      },
+      {
+        "from_threshold": 0.6,
+        "to_threshold": 0.7,
+        "decisions_identical": true,
+        "buses_that_flipped": [],
+        "physical_outcome_identical": true,
+        "note": "decisions unchanged -- identical physical outcome is EXPECTED by construction, reported as redundant confirmation, not independent evidence"
+      }
+    ]
+  },
+  "min_nonzero_snapshot": {
+    "label": "min-sweep",
+    "day": 15,
+    "hour": 9,
+    "per_bus_scores": {
+      "3": 0.772344529527039,
+      "4": 0.0010868752910433088,
+      "5": 0.0028297527839208016,
+      "6": 0.8004047513148147,
+      "8": 0.01414248094653326,
+      "9": 0.06978302331285656,
+      "10": 0.777214352092275,
+      "11": 0.0010868752910433088
+    },
+    "msb_grid_reference": {
+      "converged": true,
+      "error": null,
+      "n_bus": 15,
+      "n_line": 15,
+      "n_trafo": 2,
+      "n_load": 18,
+      "n_sgen": 9,
+      "vm_pu_limits": [
+        0.95,
+        1.05
+      ],
+      "vm_pu_min": 0.9442632150612293,
+      "vm_pu_max": 1.03,
+      "vm_pu_mean": 0.967188883102107,
+      "voltage_violations_under": 9,
+      "voltage_violations_over": 0,
+      "worst_undervoltage_pu": 0.9442632150612293,
+      "worst_overvoltage_pu": null,
+      "line_loading_pct_min": 0.03728654218152448,
+      "line_loading_pct_max": 65.3232517024258,
+      "line_loading_pct_mean": 22.24595675100918,
+      "line_overload_count": 0,
+      "trafo_loading_pct_min": 84.69804754559289,
+      "trafo_loading_pct_max": 94.68210393705162,
+      "trafo_loading_pct_mean": 89.69007574132226,
+      "trafo_overload_count": 0,
+      "total_load_mw": 44.742149999999995,
+      "total_sgen_mw": 1.5082634380850677,
+      "voltage_violation_magnitude_jv": 0.00013804068064853203,
+      "total_losses_mw": 0.17744832767058025,
+      "total_losses_kWh_per_hour": 177.44832767058026
+    },
+    "per_threshold": {
+      "0.3": {
+        "threshold": 0.3,
+        "accepted_buses": [
+          3,
+          6,
+          10
+        ],
+        "rejected_buses": [
+          4,
+          5,
+          8,
+          9,
+          11
+        ],
+        "rejected_offered_kWh": 4.418686282693295,
+        "settlement": {
+          "Policy2_fulfillment": 0.46527265803830625,
+          "Policy3_fulfillment": 0.46527265803830625,
+          "Policy2_unmet_kWh": 4.418686282693295,
+          "reassigned_kWh": 0
+        },
+        "physical": {
+          "converged": true,
+          "error": null,
+          "n_bus": 15,
+          "n_line": 15,
+          "n_trafo": 2,
+          "n_load": 18,
+          "n_sgen": 9,
+          "vm_pu_limits": [
+            0.95,
+            1.05
+          ],
+          "vm_pu_min": 0.944203307611685,
+          "vm_pu_max": 1.03,
+          "vm_pu_mean": 0.9671531538987371,
+          "voltage_violations_under": 9,
+          "voltage_violations_over": 0,
+          "worst_undervoltage_pu": 0.944203307611685,
+          "worst_overvoltage_pu": null,
+          "line_loading_pct_min": 0.037286542181402114,
+          "line_loading_pct_max": 65.41168888904832,
+          "line_loading_pct_mean": 22.272616318061406,
+          "line_overload_count": 0,
+          "trafo_loading_pct_min": 84.6980475455925,
+          "trafo_loading_pct_max": 94.70134434318891,
+          "trafo_loading_pct_mean": 89.6996959443907,
+          "trafo_overload_count": 0,
+          "total_load_mw": 44.742149999999995,
+          "total_sgen_mw": 1.5038447518023745,
+          "voltage_violation_magnitude_jv": 0.0001415990817419338,
+          "total_losses_mw": 0.17774958138304278,
+          "total_losses_kWh_per_hour": 177.7495813830428
+        },
+        "invariants": {
+          "p0_decisions_equal_p2_decisions": true,
+          "p2_ledger_equal_p3_ledger": true,
+          "grid_metrics_policy2_equal_policy3": true,
+          "policy2_equals_msb_grid": null
+        }
+      },
+      "0.4": {
+        "threshold": 0.4,
+        "accepted_buses": [
+          3,
+          6,
+          10
+        ],
+        "rejected_buses": [
+          4,
+          5,
+          8,
+          9,
+          11
+        ],
+        "rejected_offered_kWh": 4.418686282693295,
+        "settlement": {
+          "Policy2_fulfillment": 0.46527265803830625,
+          "Policy3_fulfillment": 0.46527265803830625,
+          "Policy2_unmet_kWh": 4.418686282693295,
+          "reassigned_kWh": 0
+        },
+        "physical": {
+          "converged": true,
+          "error": null,
+          "n_bus": 15,
+          "n_line": 15,
+          "n_trafo": 2,
+          "n_load": 18,
+          "n_sgen": 9,
+          "vm_pu_limits": [
+            0.95,
+            1.05
+          ],
+          "vm_pu_min": 0.944203307611685,
+          "vm_pu_max": 1.03,
+          "vm_pu_mean": 0.9671531538987371,
+          "voltage_violations_under": 9,
+          "voltage_violations_over": 0,
+          "worst_undervoltage_pu": 0.944203307611685,
+          "worst_overvoltage_pu": null,
+          "line_loading_pct_min": 0.037286542181402114,
+          "line_loading_pct_max": 65.41168888904832,
+          "line_loading_pct_mean": 22.272616318061406,
+          "line_overload_count": 0,
+          "trafo_loading_pct_min": 84.6980475455925,
+          "trafo_loading_pct_max": 94.70134434318891,
+          "trafo_loading_pct_mean": 89.6996959443907,
+          "trafo_overload_count": 0,
+          "total_load_mw": 44.742149999999995,
+          "total_sgen_mw": 1.5038447518023745,
+          "voltage_violation_magnitude_jv": 0.0001415990817419338,
+          "total_losses_mw": 0.17774958138304278,
+          "total_losses_kWh_per_hour": 177.7495813830428
+        },
+        "invariants": {
+          "p0_decisions_equal_p2_decisions": true,
+          "p2_ledger_equal_p3_ledger": true,
+          "grid_metrics_policy2_equal_policy3": true,
+          "policy2_equals_msb_grid": null
+        }
+      },
+      "0.5": {
+        "threshold": 0.5,
+        "accepted_buses": [
+          3,
+          6,
+          10
+        ],
+        "rejected_buses": [
+          4,
+          5,
+          8,
+          9,
+          11
+        ],
+        "rejected_offered_kWh": 4.418686282693295,
+        "settlement": {
+          "Policy2_fulfillment": 0.46527265803830625,
+          "Policy3_fulfillment": 0.46527265803830625,
+          "Policy2_unmet_kWh": 4.418686282693295,
+          "reassigned_kWh": 0
+        },
+        "physical": {
+          "converged": true,
+          "error": null,
+          "n_bus": 15,
+          "n_line": 15,
+          "n_trafo": 2,
+          "n_load": 18,
+          "n_sgen": 9,
+          "vm_pu_limits": [
+            0.95,
+            1.05
+          ],
+          "vm_pu_min": 0.944203307611685,
+          "vm_pu_max": 1.03,
+          "vm_pu_mean": 0.9671531538987371,
+          "voltage_violations_under": 9,
+          "voltage_violations_over": 0,
+          "worst_undervoltage_pu": 0.944203307611685,
+          "worst_overvoltage_pu": null,
+          "line_loading_pct_min": 0.037286542181402114,
+          "line_loading_pct_max": 65.41168888904832,
+          "line_loading_pct_mean": 22.272616318061406,
+          "line_overload_count": 0,
+          "trafo_loading_pct_min": 84.6980475455925,
+          "trafo_loading_pct_max": 94.70134434318891,
+          "trafo_loading_pct_mean": 89.6996959443907,
+          "trafo_overload_count": 0,
+          "total_load_mw": 44.742149999999995,
+          "total_sgen_mw": 1.5038447518023745,
+          "voltage_violation_magnitude_jv": 0.0001415990817419338,
+          "total_losses_mw": 0.17774958138304278,
+          "total_losses_kWh_per_hour": 177.7495813830428
+        },
+        "invariants": {
+          "p0_decisions_equal_p2_decisions": true,
+          "p2_ledger_equal_p3_ledger": true,
+          "grid_metrics_policy2_equal_policy3": true,
+          "policy2_equals_msb_grid": null
+        }
+      },
+      "0.6": {
+        "threshold": 0.6,
+        "accepted_buses": [
+          3,
+          6,
+          10
+        ],
+        "rejected_buses": [
+          4,
+          5,
+          8,
+          9,
+          11
+        ],
+        "rejected_offered_kWh": 4.418686282693295,
+        "settlement": {
+          "Policy2_fulfillment": 0.46527265803830625,
+          "Policy3_fulfillment": 0.46527265803830625,
+          "Policy2_unmet_kWh": 4.418686282693295,
+          "reassigned_kWh": 0
+        },
+        "physical": {
+          "converged": true,
+          "error": null,
+          "n_bus": 15,
+          "n_line": 15,
+          "n_trafo": 2,
+          "n_load": 18,
+          "n_sgen": 9,
+          "vm_pu_limits": [
+            0.95,
+            1.05
+          ],
+          "vm_pu_min": 0.944203307611685,
+          "vm_pu_max": 1.03,
+          "vm_pu_mean": 0.9671531538987371,
+          "voltage_violations_under": 9,
+          "voltage_violations_over": 0,
+          "worst_undervoltage_pu": 0.944203307611685,
+          "worst_overvoltage_pu": null,
+          "line_loading_pct_min": 0.037286542181402114,
+          "line_loading_pct_max": 65.41168888904832,
+          "line_loading_pct_mean": 22.272616318061406,
+          "line_overload_count": 0,
+          "trafo_loading_pct_min": 84.6980475455925,
+          "trafo_loading_pct_max": 94.70134434318891,
+          "trafo_loading_pct_mean": 89.6996959443907,
+          "trafo_overload_count": 0,
+          "total_load_mw": 44.742149999999995,
+          "total_sgen_mw": 1.5038447518023745,
+          "voltage_violation_magnitude_jv": 0.0001415990817419338,
+          "total_losses_mw": 0.17774958138304278,
+          "total_losses_kWh_per_hour": 177.7495813830428
+        },
+        "invariants": {
+          "p0_decisions_equal_p2_decisions": true,
+          "p2_ledger_equal_p3_ledger": true,
+          "grid_metrics_policy2_equal_policy3": true,
+          "policy2_equals_msb_grid": null
+        }
+      },
+      "0.7": {
+        "threshold": 0.7,
+        "accepted_buses": [
+          3,
+          6,
+          10
+        ],
+        "rejected_buses": [
+          4,
+          5,
+          8,
+          9,
+          11
+        ],
+        "rejected_offered_kWh": 4.418686282693295,
+        "settlement": {
+          "Policy2_fulfillment": 0.46527265803830625,
+          "Policy3_fulfillment": 0.46527265803830625,
+          "Policy2_unmet_kWh": 4.418686282693295,
+          "reassigned_kWh": 0
+        },
+        "physical": {
+          "converged": true,
+          "error": null,
+          "n_bus": 15,
+          "n_line": 15,
+          "n_trafo": 2,
+          "n_load": 18,
+          "n_sgen": 9,
+          "vm_pu_limits": [
+            0.95,
+            1.05
+          ],
+          "vm_pu_min": 0.944203307611685,
+          "vm_pu_max": 1.03,
+          "vm_pu_mean": 0.9671531538987371,
+          "voltage_violations_under": 9,
+          "voltage_violations_over": 0,
+          "worst_undervoltage_pu": 0.944203307611685,
+          "worst_overvoltage_pu": null,
+          "line_loading_pct_min": 0.037286542181402114,
+          "line_loading_pct_max": 65.41168888904832,
+          "line_loading_pct_mean": 22.272616318061406,
+          "line_overload_count": 0,
+          "trafo_loading_pct_min": 84.6980475455925,
+          "trafo_loading_pct_max": 94.70134434318891,
+          "trafo_loading_pct_mean": 89.6996959443907,
+          "trafo_overload_count": 0,
+          "total_load_mw": 44.742149999999995,
+          "total_sgen_mw": 1.5038447518023745,
+          "voltage_violation_magnitude_jv": 0.0001415990817419338,
+          "total_losses_mw": 0.17774958138304278,
+          "total_losses_kWh_per_hour": 177.7495813830428
+        },
+        "invariants": {
+          "p0_decisions_equal_p2_decisions": true,
+          "p2_ledger_equal_p3_ledger": true,
+          "grid_metrics_policy2_equal_policy3": true,
+          "policy2_equals_msb_grid": null
+        }
+      }
+    },
+    "decision_transitions": [
+      {
+        "from_threshold": 0.3,
+        "to_threshold": 0.4,
+        "decisions_identical": true,
+        "buses_that_flipped": [],
+        "physical_outcome_identical": true,
+        "note": "decisions unchanged -- identical physical outcome is EXPECTED by construction, reported as redundant confirmation, not independent evidence"
+      },
+      {
+        "from_threshold": 0.4,
+        "to_threshold": 0.5,
+        "decisions_identical": true,
+        "buses_that_flipped": [],
+        "physical_outcome_identical": true,
+        "note": "decisions unchanged -- identical physical outcome is EXPECTED by construction, reported as redundant confirmation, not independent evidence"
+      },
+      {
+        "from_threshold": 0.5,
+        "to_threshold": 0.6,
+        "decisions_identical": true,
+        "buses_that_flipped": [],
+        "physical_outcome_identical": true,
+        "note": "decisions unchanged -- identical physical outcome is EXPECTED by construction, reported as redundant confirmation, not independent evidence"
+      },
+      {
+        "from_threshold": 0.6,
+        "to_threshold": 0.7,
+        "decisions_identical": true,
+        "buses_that_flipped": [],
+        "physical_outcome_identical": true,
+        "note": "decisions unchanged -- identical physical outcome is EXPECTED by construction, reported as redundant confirmation, not independent evidence"
+      }
+    ]
+  },
+  "disclaimer": "This is a sensitivity sweep over a pre-specified threshold range on two selected snapshots. No threshold here is identified as 'optimal' or validated independently; a threshold that looks favorable on these two snapshots is not evidence it generalizes."
+}

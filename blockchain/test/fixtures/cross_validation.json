@@ -1,0 +1,243 @@
+{
+  "scale": 1000000,
+  "trade_scenarios": [
+    {
+      "label": "A_w0",
+      "events": [
+        {
+          "promisedKWh": 2000000,
+          "deliveredKWh": 1950000,
+          "cancelled": false,
+          "onTime": true,
+          "disputed": false
+        },
+        {
+          "promisedKWh": 2000000,
+          "deliveredKWh": 1800000,
+          "cancelled": false,
+          "onTime": false,
+          "disputed": false
+        },
+        {
+          "promisedKWh": 2000000,
+          "deliveredKWh": 2100000,
+          "cancelled": false,
+          "onTime": true,
+          "disputed": true
+        },
+        {
+          "promisedKWh": 1500000,
+          "deliveredKWh": 0,
+          "cancelled": true,
+          "onTime": false,
+          "disputed": false
+        }
+      ],
+      "weights": {
+        "wAccuracy": 250000,
+        "wTimeliness": 250000,
+        "wCancellation": 250000,
+        "wDispute": 250000
+      },
+      "expected": {
+        "accuracy": 780000,
+        "timeliness": 500000,
+        "cancellationRate": 250000,
+        "disputeRate": 250000,
+        "score": 695000
+      }
+    },
+    {
+      "label": "A_w1",
+      "events": [
+        {
+          "promisedKWh": 2000000,
+          "deliveredKWh": 1950000,
+          "cancelled": false,
+          "onTime": true,
+          "disputed": false
+        },
+        {
+          "promisedKWh": 2000000,
+          "deliveredKWh": 1800000,
+          "cancelled": false,
+          "onTime": false,
+          "disputed": false
+        },
+        {
+          "promisedKWh": 2000000,
+          "deliveredKWh": 2100000,
+          "cancelled": false,
+          "onTime": true,
+          "disputed": true
+        },
+        {
+          "promisedKWh": 1500000,
+          "deliveredKWh": 0,
+          "cancelled": true,
+          "onTime": false,
+          "disputed": false
+        }
+      ],
+      "weights": {
+        "wAccuracy": 400000,
+        "wTimeliness": 300000,
+        "wCancellation": 200000,
+        "wDispute": 100000
+      },
+      "expected": {
+        "accuracy": 780000,
+        "timeliness": 500000,
+        "cancellationRate": 250000,
+        "disputeRate": 250000,
+        "score": 687000
+      }
+    },
+    {
+      "label": "B_w0",
+      "events": [
+        {
+          "promisedKWh": 1000000,
+          "deliveredKWh": 400000,
+          "cancelled": false,
+          "onTime": false,
+          "disputed": true
+        },
+        {
+          "promisedKWh": 1000000,
+          "deliveredKWh": 0,
+          "cancelled": true,
+          "onTime": false,
+          "disputed": false
+        },
+        {
+          "promisedKWh": 1200000,
+          "deliveredKWh": 1100000,
+          "cancelled": false,
+          "onTime": true,
+          "disputed": false
+        }
+      ],
+      "weights": {
+        "wAccuracy": 250000,
+        "wTimeliness": 250000,
+        "wCancellation": 250000,
+        "wDispute": 250000
+      },
+      "expected": {
+        "accuracy": 468750,
+        "timeliness": 333333,
+        "cancellationRate": 333333,
+        "disputeRate": 333333,
+        "score": 533854
+      }
+    },
+    {
+      "label": "B_w1",
+      "events": [
+        {
+          "promisedKWh": 1000000,
+          "deliveredKWh": 400000,
+          "cancelled": false,
+          "onTime": false,
+          "disputed": true
+        },
+        {
+          "promisedKWh": 1000000,
+          "deliveredKWh": 0,
+          "cancelled": true,
+          "onTime": false,
+          "disputed": false
+        },
+        {
+          "promisedKWh": 1200000,
+          "deliveredKWh": 1100000,
+          "cancelled": false,
+          "onTime": true,
+          "disputed": false
+        }
+      ],
+      "weights": {
+        "wAccuracy": 400000,
+        "wTimeliness": 300000,
+        "wCancellation": 200000,
+        "wDispute": 100000
+      },
+      "expected": {
+        "accuracy": 468750,
+        "timeliness": 333333,
+        "cancellationRate": 333333,
+        "disputeRate": 333333,
+        "score": 487500
+      }
+    }
+  ],
+  "grid_scenarios": [
+    {
+      "label": "consumer_ip5.0_ea5.0",
+      "indicator1": 514905,
+      "indicator2": 500000,
+      "w1": 600000,
+      "w2": 400000,
+      "alpha": 500000,
+      "beta": 500000,
+      "expectedScore": 508943,
+      "expectedReputation": 504472
+    },
+    {
+      "label": "consumer_ip3.0_ea3.5",
+      "indicator1": 523927,
+      "indicator2": 710950,
+      "w1": 600000,
+      "w2": 400000,
+      "alpha": 500000,
+      "beta": 500000,
+      "expectedScore": 598736,
+      "expectedReputation": 549368
+    },
+    {
+      "label": "consumer_ip18.0_ea9.0",
+      "indicator1": 456287,
+      "indicator2": 83173,
+      "w1": 600000,
+      "w2": 400000,
+      "alpha": 500000,
+      "beta": 500000,
+      "expectedScore": 307041,
+      "expectedReputation": 403521
+    },
+    {
+      "label": "prosumer_mk2.0_ee0.5_ei0.5",
+      "indicator1": 500000,
+      "indicator2": 500000,
+      "w1": 600000,
+      "w2": 400000,
+      "alpha": 500000,
+      "beta": 500000,
+      "expectedScore": 500000,
+      "expectedReputation": 500000
+    },
+    {
+      "label": "prosumer_mk0.8_ee3.0_ei1.0",
+      "indicator1": 768525,
+      "indicator2": 645656,
+      "w1": 600000,
+      "w2": 400000,
+      "alpha": 500000,
+      "beta": 500000,
+      "expectedScore": 719377,
+      "expectedReputation": 609689
+    },
+    {
+      "label": "prosumer_mk6.0_ee0.2_ei3.0",
+      "indicator1": 17986,
+      "indicator2": 430454,
+      "w1": 600000,
+      "w2": 400000,
+      "alpha": 500000,
+      "beta": 500000,
+      "expectedScore": 182973,
+      "expectedReputation": 341487
+    }
+  ]
+}

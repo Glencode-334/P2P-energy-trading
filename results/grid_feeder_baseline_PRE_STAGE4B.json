@@ -1,0 +1,33 @@
+{
+  "converged": true,
+  "error": null,
+  "n_bus": 15,
+  "n_line": 15,
+  "n_trafo": 2,
+  "n_load": 18,
+  "n_sgen": 9,
+  "vm_pu_limits": [
+    0.95,
+    1.05
+  ],
+  "vm_pu_min": 0.9469155307302207,
+  "vm_pu_max": 1.03,
+  "vm_pu_mean": 0.9687966102956834,
+  "voltage_violations_under": 6,
+  "voltage_violations_over": 0,
+  "worst_undervoltage_pu": 0.9469155307302207,
+  "worst_overvoltage_pu": null,
+  "line_loading_pct_min": 0.037286542181402114,
+  "line_loading_pct_max": 61.327753831151774,
+  "line_loading_pct_mean": 21.18851497464656,
+  "line_overload_count": 0,
+  "trafo_loading_pct_min": 84.6980475455925,
+  "trafo_loading_pct_max": 93.80803763874816,
+  "trafo_loading_pct_mean": 89.25304259217033,
+  "trafo_overload_count": 0,
+  "total_load_mw": 44.742149999999995,
+  "total_sgen_mw": 1.71,
+  "pandapower_version": "2.14.10",
+  "network": "cigre_network_mv(with_der='pv_wind')",
+  "voltage_limit_assumption": "+/-5% (0.95-1.05 p.u.), not provided by the network object -- a stated assumption, not a published CIGRE limit"
+}

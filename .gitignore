@@ -1,0 +1,46 @@
+# Third-party files -- not redistributed; see README "Getting the data and the base paper"
+data/raw/consumer/*
+data/raw/prosumer/*
+!data/raw/consumer/.gitkeep
+!data/raw/prosumer/.gitkeep
+Empowering_P2P_Energy_Networks_*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Node / Hardhat (also covered by blockchain/.gitignore)
+node_modules/
+blockchain/artifacts/
+blockchain/cache/
+coverage/
+coverage.json
+typechain-types/
+
+# Secrets -- wallet keys / RPC URLs for a future Sepolia deployment must never be committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local tool settings
+.claude/
+.vscode/
+.idea/
+
+# Excel lock files created while a workbook is open
+~$*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

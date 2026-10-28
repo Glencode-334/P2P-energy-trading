@@ -1,0 +1,127 @@
+{
+  "experiment": {
+    "name": "Stage 2 reliability-gate benchmark",
+    "script_path": "experiments/stage2_gate_benchmark_experiment.py",
+    "invocation": "python experiments/stage2_gate_benchmark_experiment.py",
+    "status": "success",
+    "exit_code": 0,
+    "executed_at_utc": "2026-10-25T18:53:18.293797+00:00"
+  },
+  "environment": {
+    "python_version": "3.10.0",
+    "scikit_learn_version": "1.7.2",
+    "pandas_version": "2.3.3",
+    "numpy_version": "1.26.4"
+  },
+  "models_and_baselines": {
+    "primary_model": "RandomForestClassifier(n_estimators=100, max_depth=3, random_state=0)",
+    "baseline": "persistence (predict next_label = this day's own label, no fitting)"
+  },
+  "evaluation_protocol": {
+    "description": "RF gate is fit and its decision threshold calibrated (Youden's J) entirely on calibration-seed data (seeds 101-105), split into a fit_train fold (model fitting) and a threshold_select fold (threshold calibration). The frozen model and frozen threshold are then applied, unmodified, to a disjoint held-out evaluation population generated from bus-seeds (50000 + bus_index) for the 8 CIGRE-feeder eligible seller buses. Neither the model nor the threshold is touched by, or refit on, the evaluation population. The persistence baseline (predict next_label = this day's own label, no fitting at all) is evaluated on the identical held-out rows for direct comparability.",
+    "metric_definitions": {
+      "accuracy": "mean(prediction == next_label) over held-out rows",
+      "auc": "sklearn.metrics.roc_auc_score(next_label, score) over held-out rows; null/undefined if only one class present"
+    },
+    "calibration_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "calibration_n_days": 30,
+    "evaluation_seed_basis": "bus_seed(bus) = 50000 + bus_index, src.p2p_allocation.bus_seed",
+    "evaluation_buses": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "evaluation_bus_archetypes": {
+      "3": "reliable",
+      "4": "flaky",
+      "5": "strategic_canceller",
+      "6": "reliable",
+      "8": "flaky",
+      "9": "strategic_canceller",
+      "10": "reliable",
+      "11": "flaky"
+    },
+    "evaluation_seeds_used": [
+      50003,
+      50004,
+      50005,
+      50006,
+      50008,
+      50009,
+      50010,
+      50011
+    ],
+    "evaluation_n_days": 30,
+    "calibration_evaluation_seeds_disjoint": true,
+    "train_fraction_for_calibration_split": 0.7,
+    "threshold_selection_method": "Youden's J (TPR - FPR maximized over sklearn.roc_curve thresholds; ties within 1e-9 of max broken toward the highest threshold)"
+  },
+  "calibration": {
+    "n_calibration_pairs_pooled": 435,
+    "n_fit_train": 300,
+    "n_threshold_select": 135,
+    "selected_threshold": 0.5281167233807601,
+    "youdens_j_on_threshold_select": 0.7285714285714286,
+    "youdens_j_is_in_sample_on_threshold_select": true,
+    "n_tied_thresholds": 1,
+    "threshold_select_label_balance": 0.2222222222222222
+  },
+  "held_out_evaluation": {
+    "n_held_out_pairs": 232,
+    "n_positive_class": 78,
+    "n_negative_class": 154,
+    "label_prevalence": 0.33620689655172414,
+    "results": {
+      "random_forest_gate": {
+        "threshold_applied": 0.5281167233807601,
+        "n_test": 232,
+        "accuracy": 0.8879310344827587,
+        "auc": 0.9291958041958043,
+        "confusion_matrix": {
+          "tp": 71,
+          "tn": 135,
+          "fp": 19,
+          "fn": 7
+        }
+      },
+      "persistence_baseline": {
+        "n_test": 232,
+        "accuracy": 0.8793103448275862,
+        "auc": 0.8648018648018647,
+        "confusion_matrix": {
+          "tp": 64,
+          "tn": 140,
+          "fp": 14,
+          "fn": 14
+        }
+      }
+    }
+  },
+  "limitations": [
+    "The 8 evaluation buses draw from only 3 underlying archetype behavioral profiles (reliable/flaky/strategic_canceller), not 8 independent generating processes -- do not read n=8 (or the pooled row count) as 8 independent trials.",
+    "This is a synthetic, controlled-condition comparison only. It is not evidence of real-world predictive validity -- Phase A's real-data run (n=12) was already found inconclusive (RESULTS_PHASE_A_B.md) and is not used here.",
+    "This evaluates the fixed, calibrated threshold on a single held-out draw, not a sweep -- the {0.3,0.4,0.5,0.6,0.7} sensitivity sweep used elsewhere in the project (Stage 4e/4f) was not re-applied here; this benchmark concerns only the frozen calibrated threshold.",
+    "The Youden's J value reported under 'calibration' is an in-sample property of the calibration procedure (computed on the same rows the threshold was chosen to perform well on); it is reported here for traceability, not as a measure of held-out performance. The held-out metrics in 'held_out_evaluation' are the independent evidence this artifact exists to provide."
+  ],
+  "human_readable_summary": {
+    "note": "Rounded for readability only; full-precision values are in held_out_evaluation/calibration above.",
+    "n_held_out": 232,
+    "random_forest_gate_accuracy": 0.8879,
+    "random_forest_gate_auc": 0.9292,
+    "persistence_baseline_accuracy": 0.8793,
+    "persistence_baseline_auc": 0.8648,
+    "calibrated_threshold": 0.528117,
+    "headline": "On this held-out, calibration-disjoint synthetic evaluation population (n=232), the RF gate narrowly beats the persistence baseline on both accuracy (0.8879 vs 0.8793) and AUC (0.9292 vs 0.8648). This is a single synthetic evaluation draw from 3 underlying archetypes across 8 buses -- see limitations."
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "max_snapshot": {
+    "day": 8,
+    "hour": 17,
+    "aggregate_offered_kWh": 15.512471688471162,
+    "per_bus_offers_kWh": {
+      "3": 2.0240381768187508,
+      "4": 2.128930030377812,
+      "5": 1.9887942322864332,
+      "6": 2.0410523996450176,
+      "8": 1.4970629668458824,
+      "9": 2.040379497769649,
+      "10": 2.1166869248702898,
+      "11": 1.6755274598573262
+    },
+    "per_bus_archetype": {
+      "3": "reliable",
+      "4": "flaky",
+      "5": "strategic_canceller",
+      "6": "reliable",
+      "8": "flaky",
+      "9": "strategic_canceller",
+      "10": "reliable",
+      "11": "flaky"
+    },
+    "per_bus_feature_records": {
+      "3": {
+        "day": 7,
+        "accuracy": 0.992628597713147,
+        "timeliness": 0.9230769230769231,
+        "cancellation_rate": 0.0,
+        "dispute_rate": 0.07692307692307693,
+        "label": 1
+      },
+      "4": {
+        "day": 7,
+        "accuracy": 0.7494918205516177,
+        "timeliness": 0.5384615384615384,
+        "cancellation_rate": 0.07692307692307693,
+        "dispute_rate": 0.38461538461538464,
+        "label": 0
+      },
+      "5": {
+        "day": 7,
+        "accuracy": 0.7308850447018247,
+        "timeliness": 0.7692307692307693,
+        "cancellation_rate": 0.23076923076923078,
+        "dispute_rate": 0.07692307692307693,
+        "label": 0
+      },
+      "6": {
+        "day": 7,
+        "accuracy": 0.9590282954941993,
+        "timeliness": 0.9230769230769231,
+        "cancellation_rate": 0.0,
+        "dispute_rate": 0.0,
+        "label": 1
+      },
+      "8": {
+        "day": 7,
+        "accuracy": 0.5814120271250001,
+        "timeliness": 0.46153846153846156,
+        "cancellation_rate": 0.15384615384615385,
+        "dispute_rate": 0.6923076923076923,
+        "label": 0
+      },
+      "9": {
+        "day": 7,
+        "accuracy": 0.7324697094875221,
+        "timeliness": 0.7692307692307693,
+        "cancellation_rate": 0.23076923076923078,
+        "dispute_rate": 0.15384615384615385,
+        "label": 0
+      },
+      "10": {
+        "day": 7,
+        "accuracy": 0.9814868568927417,
+        "timeliness": 1.0,
+        "cancellation_rate": 0.0,
+        "dispute_rate": 0.0,
+        "label": 1
+      },
+      "11": {
+        "day": 7,
+        "accuracy": 0.5917009837426744,
+        "timeliness": 0.5384615384615384,
+        "cancellation_rate": 0.23076923076923078,
+        "dispute_rate": 0.23076923076923078,
+        "label": 0
+      }
+    }
+  },
+  "min_nonzero_snapshot": {
+    "day": 15,
+    "hour": 9,
+    "aggregate_offered_kWh": 8.263438085067728,
+    "per_bus_offers_kWh": {
+      "3": 1.9420245352653003,
+      "4": 0.0,
+      "5": 1.955604314126028,
+      "6": 1.902727267109133,
+      "8": 0.8557602817964831,
+      "9": 0.0,
+      "10": 0.0,
+      "11": 1.6073216867707838
+    },
+    "per_bus_archetype": {
+      "3": "reliable",
+      "4": "flaky",
+      "5": "strategic_canceller",
+      "6": "reliable",
+      "8": "flaky",
+      "9": "strategic_canceller",
+      "10": "reliable",
+      "11": "flaky"
+    },
+    "per_bus_feature_records": {
+      "3": {
+        "day": 14,
+        "accuracy": 0.9561025516512286,
+        "timeliness": 0.9230769230769231,
+        "cancellation_rate": 0.0,
+        "dispute_rate": 0.07692307692307693,
+        "label": 1
+      },
+      "4": {
+        "day": 14,
+        "accuracy": 0.440771561449828,
+        "timeliness": 0.6153846153846154,
+        "cancellation_rate": 0.3076923076923077,
+        "dispute_rate": 0.46153846153846156,
+        "label": 0
+      },
+      "5": {
+        "day": 14,
+        "accuracy": 0.6552428662083655,
+        "timeliness": 0.6923076923076923,
+        "cancellation_rate": 0.3076923076923077,
+        "dispute_rate": 0.15384615384615385,
+        "label": 0
+      },
+      "6": {
+        "day": 14,
+        "accuracy": 0.9812535279487261,
+        "timeliness": 1.0,
+        "cancellation_rate": 0.0,
+        "dispute_rate": 0.0,
+        "label": 1
+      },
+      "8": {
+        "day": 14,
+        "accuracy": 0.6706881858398267,
+        "timeliness": 0.7692307692307693,
+        "cancellation_rate": 0.07692307692307693,
+        "dispute_rate": 0.46153846153846156,
+        "label": 0
+      },
+      "9": {
+        "day": 14,
+        "accuracy": 0.8046137677649425,
+        "timeliness": 0.7692307692307693,
+        "cancellation_rate": 0.15384615384615385,
+        "dispute_rate": 0.23076923076923078,
+        "label": 0
+      },
+      "10": {
+        "day": 14,
+        "accuracy": 0.9746302050917984,
+        "timeliness": 0.9230769230769231,
+        "cancellation_rate": 0.0,
+        "dispute_rate": 0.0,
+        "label": 1
+      },
+      "11": {
+        "day": 14,
+        "accuracy": 0.5745444284728272,
+        "timeliness": 0.38461538461538464,
+        "cancellation_rate": 0.23076923076923078,
+        "dispute_rate": 0.6923076923076923,
+        "label": 0
+      }
+    }
+  },
+  "note": "Generation-only selection; no policy/gating logic was run to produce this result. Day 0 excluded from candidates because the reliability gate requires prior-day history."
+}

@@ -1,0 +1,880 @@
+{
+  "experiment": {
+    "script_path": "experiments/heldout_weight_validation_experiment.py",
+    "executed_at_utc": "2026-10-28T12:36:19.985686+00:00"
+  },
+  "protocol": "Leave-one-group-out cross-validation. Per fold, safety thresholds, target min-max scales and weights are fit on the training groups only; the held-out group is scored with them (held-out target values outside the training min-max range are clipped to [0,1]). Out-of-fold squared errors are pooled over all records. Baseline is 0.5/0.5 (consumer, prosumer) or 0.25 each (trade), scored against the same held-out targets.",
+  "limitations": [
+    "Consumer voltage sag also reflects upstream network conditions the household does not control; within-home 5-minute voltage/current correlation is -0.16 to -0.45.",
+    "Prosumer voltage impact is computed, not measured: the 5 house buses of the simulated 13-bus dataset are mapped onto the CIGRE MV benchmark buses with the same index (the dataset has no line impedances), with CIGRE's published loads as background, and per-household impact is the cluster impact divided by house count (linearization).",
+    "In the 13-bus dataset the PV series is identical at every bus and house loads repeat on weekdays, so prosumer variation across days comes from one shared PV curve and across buses from load scale and network position only.",
+    "The trade-reliability target remains a function of the score's own indicators; held-out evaluation addresses in-sample fitting only.",
+    "Fold counts are small (8, 5, 7), so per-fold win counts are descriptive, not a significance test."
+  ],
+  "results": {
+    "consumer": {
+      "proxy": {
+        "target": "stress proxy (overcurrent + overconsumption; same inputs as the score)",
+        "in_sample": {
+          "wc1": 1.0,
+          "mse": 0.23625367666974154,
+          "baseline_mse": 0.2669551819601915,
+          "reduction_pct": 11.500621589367842
+        },
+        "heldout": {
+          "grouping": "leave-one-household-out",
+          "n_records": 116,
+          "n_folds": 8,
+          "heldout_learned_mse": 0.22794375738246997,
+          "heldout_baseline_mse": 0.25173836964272855,
+          "heldout_reduction_pct": 9.452119791682257,
+          "folds_learned_better": 6,
+          "folds_tied": 0,
+          "weight_range_across_folds": [
+            1.0,
+            1.0
+          ],
+          "folds": [
+            {
+              "held_out": 1,
+              "n_test": 15,
+              "wc1": 1.0,
+              "train_learned_mse": 0.23353724206283663,
+              "test_learned_mse": 0.2508646515568486,
+              "test_baseline_mse": 0.2773339242096673
+            },
+            {
+              "held_out": 2,
+              "n_test": 10,
+              "wc1": 1.0,
+              "train_learned_mse": 0.23860879451158548,
+              "test_learned_mse": 0.22147386139769853,
+              "test_baseline_mse": 0.17205856128794914
+            },
+            {
+              "held_out": 3,
+              "n_test": 15,
+              "wc1": 1.0,
+              "train_learned_mse": 0.2156701149766973,
+              "test_learned_mse": 0.1441959269162001,
+              "test_baseline_mse": 0.17336712206471325
+            },
+            {
+              "held_out": 4,
+              "n_test": 24,
+              "wc1": 1.0,
+              "train_learned_mse": 0.2400018868035318,
+              "test_learned_mse": 0.2345108858726714,
+              "test_baseline_mse": 0.27599126391928197
+            },
+            {
+              "held_out": 5,
+              "n_test": 15,
+              "wc1": 1.0,
+              "train_learned_mse": 0.23566751342831047,
+              "test_learned_mse": 0.24302980970504967,
+              "test_baseline_mse": 0.24813878274063778
+            },
+            {
+              "held_out": 7,
+              "n_test": 8,
+              "wc1": 1.0,
+              "train_learned_mse": 0.23585269600826222,
+              "test_learned_mse": 0.23421640217795237,
+              "test_baseline_mse": 0.15255664012221376
+            },
+            {
+              "held_out": 8,
+              "n_test": 15,
+              "wc1": 1.0,
+              "train_learned_mse": 0.23397397479170456,
+              "test_learned_mse": 0.2506429485013309,
+              "test_baseline_mse": 0.259695865819767
+            },
+            {
+              "held_out": 9,
+              "n_test": 14,
+              "wc1": 1.0,
+              "train_learned_mse": 0.23590717689399865,
+              "test_learned_mse": 0.24241033670216858,
+              "test_baseline_mse": 0.37562759915105476
+            }
+          ]
+        }
+      },
+      "measured": {
+        "target": "measured daily voltage sag at the connection point (not a score input)",
+        "in_sample": {
+          "wc1": 1.0,
+          "mse": 0.07675384136639221,
+          "baseline_mse": 0.08922874139497355,
+          "reduction_pct": 13.980809135658257
+        },
+        "heldout": {
+          "grouping": "leave-one-household-out",
+          "n_records": 116,
+          "n_folds": 8,
+          "heldout_learned_mse": 0.1075809461259733,
+          "heldout_baseline_mse": 0.11543629537216248,
+          "heldout_reduction_pct": 6.804921468472125,
+          "folds_learned_better": 6,
+          "folds_tied": 0,
+          "weight_range_across_folds": [
+            0.87,
+            1.0
+          ],
+          "folds": [
+            {
+              "held_out": 1,
+              "n_test": 15,
+              "wc1": 1.0,
+              "train_learned_mse": 0.08458177725479296,
+              "test_learned_mse": 0.024045739717827173,
+              "test_baseline_mse": 0.035508916242987694
+            },
+            {
+              "held_out": 2,
+              "n_test": 10,
+              "wc1": 1.0,
+              "train_learned_mse": 0.08372212461062728,
+              "test_learned_mse": 0.0028900389775005824,
+              "test_baseline_mse": 0.011676863749945508
+            },
+            {
+              "held_out": 3,
+              "n_test": 15,
+              "wc1": 0.9400000000000001,
+              "train_learned_mse": 0.08589587763200275,
+              "test_learned_mse": 0.017859752096240317,
+              "test_baseline_mse": 0.06519361011488635
+            },
+            {
+              "held_out": 4,
+              "n_test": 24,
+              "wc1": 0.98,
+              "train_learned_mse": 0.06398925747801046,
+              "test_learned_mse": 0.20712410360131492,
+              "test_baseline_mse": 0.1896093350030941
+            },
+            {
+              "held_out": 5,
+              "n_test": 15,
+              "wc1": 1.0,
+              "train_learned_mse": 0.06845468720496532,
+              "test_learned_mse": 0.23295772647108734,
+              "test_baseline_mse": 0.23857964858565553
+            },
+            {
+              "held_out": 7,
+              "n_test": 8,
+              "wc1": 1.0,
+              "train_learned_mse": 0.07031865270512362,
+              "test_learned_mse": 0.1636288882935184,
+              "test_baseline_mse": 0.09896094467054155
+            },
+            {
+              "held_out": 8,
+              "n_test": 15,
+              "wc1": 1.0,
+              "train_learned_mse": 0.07733994157848359,
+              "test_learned_mse": 0.07280743327164356,
+              "test_baseline_mse": 0.07391511553090169
+            },
+            {
+              "held_out": 9,
+              "n_test": 14,
+              "wc1": 0.87,
+              "train_learned_mse": 0.07922197617727413,
+              "test_learned_mse": 0.06824428533615835,
+              "test_baseline_mse": 0.12382647650830948
+            }
+          ]
+        },
+        "bootstrap": {
+          "point": 1.0,
+          "ci_5": 0.85,
+          "ci_95": 1.0,
+          "win_rate": 1.0,
+          "n_boot_successful": 500
+        }
+      }
+    },
+    "prosumer": {
+      "proxy": {
+        "target": "stress proxy (over-momentum + import deficit; same inputs as the score)",
+        "in_sample": {
+          "wp1": 0.6,
+          "mse": 0.2157416661108563,
+          "baseline_mse": 0.217028183531087,
+          "reduction_pct": 0.5927881804560275
+        },
+        "heldout": {
+          "grouping": "leave-one-bus-out",
+          "n_records": 35,
+          "n_folds": 5,
+          "heldout_learned_mse": 0.265320688072092,
+          "heldout_baseline_mse": 0.20322468090229298,
+          "heldout_reduction_pct": -30.555347359435036,
+          "folds_learned_better": 2,
+          "folds_tied": 0,
+          "weight_range_across_folds": [
+            0.31,
+            1.0
+          ],
+          "folds": [
+            {
+              "held_out": 10,
+              "n_test": 7,
+              "wp1": 0.44,
+              "train_learned_mse": 0.22086912956335367,
+              "test_learned_mse": 0.21414991484681606,
+              "test_baseline_mse": 0.20211246300343885
+            },
+            {
+              "held_out": 11,
+              "n_test": 7,
+              "wp1": 1.0,
+              "train_learned_mse": 0.09659270068877505,
+              "test_learned_mse": 0.6410084663315126,
+              "test_baseline_mse": 0.40125746161110154
+            },
+            {
+              "held_out": 3,
+              "n_test": 7,
+              "wp1": 0.31,
+              "train_learned_mse": 0.23337207009225816,
+              "test_learned_mse": 0.20112867992655312,
+              "test_baseline_mse": 0.13862794207935705
+            },
+            {
+              "held_out": 7,
+              "n_test": 7,
+              "wp1": 0.48,
+              "train_learned_mse": 0.20609649239377184,
+              "test_learned_mse": 0.013440557102573357,
+              "test_baseline_mse": 0.015198076980731562
+            },
+            {
+              "held_out": 8,
+              "n_test": 7,
+              "wp1": 0.52,
+              "train_learned_mse": 0.20680074602136947,
+              "test_learned_mse": 0.2568758221530049,
+              "test_baseline_mse": 0.2589274608368358
+            }
+          ]
+        }
+      },
+      "measured": {
+        "target": "power-flow self-induced voltage rise + sag per household, CIGRE MV feeder (not a score input)",
+        "in_sample": {
+          "wp1": 0.62,
+          "mse": 0.14246996137438955,
+          "baseline_mse": 0.14432585359176514,
+          "reduction_pct": 1.2859042030162526
+        },
+        "heldout": {
+          "grouping": "leave-one-bus-out",
+          "n_records": 35,
+          "n_folds": 5,
+          "heldout_learned_mse": 0.1748629988265375,
+          "heldout_baseline_mse": 0.1342368374404306,
+          "heldout_reduction_pct": -30.26454001803738,
+          "folds_learned_better": 1,
+          "folds_tied": 0,
+          "weight_range_across_folds": [
+            0.38,
+            0.97
+          ],
+          "folds": [
+            {
+              "held_out": 10,
+              "n_test": 7,
+              "wp1": 0.49,
+              "train_learned_mse": 0.14028951276590673,
+              "test_learned_mse": 0.16204739630696754,
+              "test_baseline_mse": 0.16042555220888607
+            },
+            {
+              "held_out": 11,
+              "n_test": 7,
+              "wp1": 0.97,
+              "train_learned_mse": 0.07210836419677767,
+              "test_learned_mse": 0.3713036208397417,
+              "test_baseline_mse": 0.2150163809360804
+            },
+            {
+              "held_out": 3,
+              "n_test": 7,
+              "wp1": 0.38,
+              "train_learned_mse": 0.16115510122662807,
+              "test_learned_mse": 0.1497023730214148,
+              "test_baseline_mse": 0.11519702415634327
+            },
+            {
+              "held_out": 7,
+              "n_test": 7,
+              "wp1": 0.64,
+              "train_learned_mse": 0.029998030143791505,
+              "test_learned_mse": 0.03070018285481619,
+              "test_baseline_mse": 0.015198076980731562
+            },
+            {
+              "held_out": 8,
+              "n_test": 7,
+              "wp1": 0.55,
+              "train_learned_mse": 0.13875994378670994,
+              "test_learned_mse": 0.1605614211097472,
+              "test_baseline_mse": 0.16534715292011162
+            }
+          ]
+        },
+        "heldout_by_day": {
+          "grouping": "leave-one-day-out",
+          "n_records": 35,
+          "n_folds": 7,
+          "heldout_learned_mse": 0.14058048067402065,
+          "heldout_baseline_mse": 0.1416135217658157,
+          "heldout_reduction_pct": 0.7294791337110973,
+          "folds_learned_better": 6,
+          "folds_tied": 0,
+          "weight_range_across_folds": [
+            0.61,
+            0.68
+          ],
+          "folds": [
+            {
+              "held_out": "2017-03-19",
+              "n_test": 5,
+              "wp1": 0.63,
+              "train_learned_mse": 0.1523965252323799,
+              "test_learned_mse": 0.10557372582865572,
+              "test_baseline_mse": 0.10821560813772221
+            },
+            {
+              "held_out": "2017-03-20",
+              "n_test": 5,
+              "wp1": 0.63,
+              "train_learned_mse": 0.1394351808903532,
+              "test_learned_mse": 0.16072008786814582,
+              "test_baseline_mse": 0.16255392245149053
+            },
+            {
+              "held_out": "2017-03-21",
+              "n_test": 5,
+              "wp1": 0.68,
+              "train_learned_mse": 0.14144253134480886,
+              "test_learned_mse": 0.03184899881915055,
+              "test_baseline_mse": 0.02471656420768592
+            },
+            {
+              "held_out": "2017-03-22",
+              "n_test": 5,
+              "wp1": 0.61,
+              "train_learned_mse": 0.13055795365809775,
+              "test_learned_mse": 0.21407349444921858,
+              "test_baseline_mse": 0.21663150019327865
+            },
+            {
+              "held_out": "2017-03-23",
+              "n_test": 5,
+              "wp1": 0.63,
+              "train_learned_mse": 0.1424543437005452,
+              "test_learned_mse": 0.14210645344827239,
+              "test_baseline_mse": 0.14412956712529823
+            },
+            {
+              "held_out": "2017-03-24",
+              "n_test": 5,
+              "wp1": 0.61,
+              "train_learned_mse": 0.1301678956334321,
+              "test_learned_mse": 0.2164138425972127,
+              "test_baseline_mse": 0.21886105954282314
+            },
+            {
+              "held_out": "2017-03-25",
+              "n_test": 5,
+              "wp1": 0.62,
+              "train_learned_mse": 0.14732716131887305,
+              "test_learned_mse": 0.11332676170748879,
+              "test_baseline_mse": 0.11618643070241104
+            }
+          ]
+        },
+        "bootstrap": {
+          "point": 0.62,
+          "ci_5": 0.35000000000000003,
+          "ci_95": 0.9009999999999991,
+          "win_rate": 0.988,
+          "n_boot_successful": 500
+        }
+      }
+    },
+    "trade": {
+      "proxy": {
+        "target": "buyer-harm index (a function of the score's own four indicators; no independent outcome exists)",
+        "in_sample": {
+          "w": [
+            0.41153470641473283,
+            0.4937457881841873,
+            0.09146920650216273,
+            0.0032502988989171686
+          ],
+          "mse": 0.021563101232916264,
+          "baseline_mse": 0.04703612764830645,
+          "reduction_pct": 54.15630003782284
+        },
+        "heldout": {
+          "grouping": "leave-one-day-out",
+          "n_records": 14,
+          "n_folds": 7,
+          "heldout_learned_mse": 0.028643358680137836,
+          "heldout_baseline_mse": 0.05553815611792907,
+          "heldout_reduction_pct": 48.42580185896546,
+          "folds_learned_better": 6,
+          "folds_tied": 0,
+          "weight_range_across_folds": null,
+          "folds": [
+            {
+              "held_out": 0,
+              "n_test": 2,
+              "weights": [
+                0.4105164050245627,
+                0.45590365639947583,
+                0.13338094061743602,
+                0.00019899795852553758
+              ],
+              "train_learned_mse": 0.042136162402750026,
+              "test_learned_mse": 0.07372866629503835,
+              "test_baseline_mse": 0.1521085307683685
+            },
+            {
+              "held_out": 1,
+              "n_test": 2,
+              "weights": [
+                0.41153470641473283,
+                0.4937457881841873,
+                0.09146920650216273,
+                0.0032502988989171686
+              ],
+              "train_learned_mse": 0.024421196780477827,
+              "test_learned_mse": 0.004414527947546893,
+              "test_baseline_mse": 0.04253864751359118
+            },
+            {
+              "held_out": 2,
+              "n_test": 2,
+              "weights": [
+                0.33002245868133795,
+                0.5488102911371119,
+                0.11320625626711885,
+                0.007960993914431334
+              ],
+              "train_learned_mse": 0.02212946775999843,
+              "test_learned_mse": 0.02638096538044029,
+              "test_baseline_mse": 0.013430758223594866
+            },
+            {
+              "held_out": 3,
+              "n_test": 2,
+              "weights": [
+                0.41153470641473283,
+                0.4937457881841873,
+                0.09146920650216273,
+                0.0032502988989171686
+              ],
+              "train_learned_mse": 0.02371087553850494,
+              "test_learned_mse": 0.008676455399384175,
+              "test_baseline_mse": 0.03268105022358653
+            },
+            {
+              "held_out": 4,
+              "n_test": 2,
+              "weights": [
+                0.3719220542874626,
+                0.5625770654260338,
+                0.05706548538895074,
+                0.008435394897553057
+              ],
+              "train_learned_mse": 0.01446413237863905,
+              "test_learned_mse": 0.06879667911149659,
+              "test_baseline_mse": 0.07108250078926626
+            },
+            {
+              "held_out": 5,
+              "n_test": 2,
+              "weights": [
+                0.41153470641473283,
+                0.4937457881841873,
+                0.09146920650216273,
+                0.0032502988989171686
+              ],
+              "train_learned_mse": 0.023762515482046425,
+              "test_learned_mse": 0.008366615738135288,
+              "test_baseline_mse": 0.0625
+            },
+            {
+              "held_out": 6,
+              "n_test": 2,
+              "weights": [
+                0.3719220542874626,
+                0.5625770654260338,
+                0.05706548538895074,
+                0.008435394897553057
+              ],
+              "train_learned_mse": 0.024240312082401266,
+              "test_learned_mse": 0.010139600888923258,
+              "test_baseline_mse": 0.014425605307096119
+            }
+          ]
+        }
+      }
+    }
+  },
+  "indicator_diagnostics_spearman": {
+    "consumer_vs_voltage_sag": {
+      "term_current": 0.39718059712166776,
+      "term_consumption": -0.09951197384398087,
+      "raw_peak_current": -0.39718059712166776,
+      "raw_daily_energy": 0.09951197384398087
+    },
+    "prosumer_vs_voltage_rise": {
+      "term_momentum": -0.46555836771764963,
+      "term_export": 0.8927516727554394
+    },
+    "prosumer_vs_voltage_sag": {
+      "term_momentum": -0.10806772891500446,
+      "term_export": -0.4631059410373467
+    }
+  },
+  "rank_agreement_with_measured_target": {
+    "consumer": {
+      "consumption_only_wc1_0": {
+        "weight": 0.0,
+        "spearman_pooled": 0.09951197384398087,
+        "spearman_within_mean": 0.05165405246926985,
+        "spearman_within_min": -0.3142857142857143,
+        "spearman_within_max": 0.6178571428571428
+      },
+      "baseline_0.5": {
+        "weight": 0.5,
+        "spearman_pooled": 0.06369904220794109,
+        "spearman_within_mean": 0.04957151544108064,
+        "spearman_within_min": -0.2714285714285714,
+        "spearman_within_max": 0.6607142857142856
+      },
+      "learned": {
+        "weight": 1.0,
+        "spearman_pooled": -0.39718059712166776,
+        "spearman_within_mean": 0.31986314541586713,
+        "spearman_within_min": 0.010714285714285713,
+        "spearman_within_max": 0.5714285714285715
+      }
+    },
+    "prosumer": {
+      "export_only_wp1_0": {
+        "weight": 0.0,
+        "spearman_pooled": -0.029601613216386925,
+        "spearman_within_mean": -0.4422164820837892,
+        "spearman_within_min": -1.0,
+        "spearman_within_max": 0.6785714285714287
+      },
+      "baseline_0.5": {
+        "weight": 0.5,
+        "spearman_pooled": 0.1339788655054479,
+        "spearman_within_mean": 0.4059799397101111,
+        "spearman_within_min": -0.01970276015597752,
+        "spearman_within_max": 0.7092993656151906
+      },
+      "learned": {
+        "weight": 0.62,
+        "spearman_pooled": 0.1339788655054479,
+        "spearman_within_mean": 0.4059799397101111,
+        "spearman_within_min": -0.01970276015597752,
+        "spearman_within_max": 0.7092993656151906
+      }
+    }
+  },
+  "prosumer_voltage_impact_daily": [
+    {
+      "bus": 3,
+      "date": "2017-03-19",
+      "max_rise_pu": 0.0003912029196998512,
+      "max_sag_pu": 0.003376798252409108,
+      "rise_per_household_pu": 1.3921812088962676e-06,
+      "sag_per_household_pu": 1.2017075631349138e-05
+    },
+    {
+      "bus": 3,
+      "date": "2017-03-20",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.0037417752849480124,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 1.3315926280953781e-05
+    },
+    {
+      "bus": 3,
+      "date": "2017-03-21",
+      "max_rise_pu": 0.001011711201541976,
+      "max_sag_pu": 0.0037417752849480124,
+      "rise_per_household_pu": 3.600395735024826e-06,
+      "sag_per_household_pu": 1.3315926280953781e-05
+    },
+    {
+      "bus": 3,
+      "date": "2017-03-22",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.0037417752849480124,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 1.3315926280953781e-05
+    },
+    {
+      "bus": 3,
+      "date": "2017-03-23",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.0037417752849480124,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 1.3315926280953781e-05
+    },
+    {
+      "bus": 3,
+      "date": "2017-03-24",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.0037417752849480124,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 1.3315926280953781e-05
+    },
+    {
+      "bus": 3,
+      "date": "2017-03-25",
+      "max_rise_pu": 0.0002033157957174181,
+      "max_sag_pu": 0.0036002358949688285,
+      "rise_per_household_pu": 7.235437570014879e-07,
+      "sag_per_household_pu": 1.2812227384230706e-05
+    },
+    {
+      "bus": 7,
+      "date": "2017-03-19",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.018390015994594222,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 5.658466459875145e-05
+    },
+    {
+      "bus": 7,
+      "date": "2017-03-20",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.026834637016359908,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 8.256811389649202e-05
+    },
+    {
+      "bus": 7,
+      "date": "2017-03-21",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.023784257445767176,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 7.318233060236054e-05
+    },
+    {
+      "bus": 7,
+      "date": "2017-03-22",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.025899054795222587,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 7.968939936991565e-05
+    },
+    {
+      "bus": 7,
+      "date": "2017-03-23",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.0270268643608228,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 8.315958264868553e-05
+    },
+    {
+      "bus": 7,
+      "date": "2017-03-24",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.0263848706887152,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 8.118421750373907e-05
+    },
+    {
+      "bus": 7,
+      "date": "2017-03-25",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.020564302211725782,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 6.327477603607933e-05
+    },
+    {
+      "bus": 8,
+      "date": "2017-03-19",
+      "max_rise_pu": 0.000842914154687846,
+      "max_sag_pu": 0.0035045146835688268,
+      "rise_per_household_pu": 3.42648030360913e-06,
+      "sag_per_household_pu": 1.4245994648653768e-05
+    },
+    {
+      "bus": 8,
+      "date": "2017-03-20",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.003890712590004286,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 1.5815904837415796e-05
+    },
+    {
+      "bus": 8,
+      "date": "2017-03-21",
+      "max_rise_pu": 0.0015231641433842702,
+      "max_sag_pu": 0.003890712590004286,
+      "rise_per_household_pu": 6.191724160098659e-06,
+      "sag_per_household_pu": 1.5815904837415796e-05
+    },
+    {
+      "bus": 8,
+      "date": "2017-03-22",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.003890712590004286,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 1.5815904837415796e-05
+    },
+    {
+      "bus": 8,
+      "date": "2017-03-23",
+      "max_rise_pu": 7.044276227674562e-05,
+      "max_sag_pu": 0.003890712590004286,
+      "rise_per_household_pu": 2.8635269218189275e-07,
+      "sag_per_household_pu": 1.5815904837415796e-05
+    },
+    {
+      "bus": 8,
+      "date": "2017-03-24",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.003890712590004286,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 1.5815904837415796e-05
+    },
+    {
+      "bus": 8,
+      "date": "2017-03-25",
+      "max_rise_pu": 0.000602552291862013,
+      "max_sag_pu": 0.003740016686599179,
+      "rise_per_household_pu": 2.449399560414687e-06,
+      "sag_per_household_pu": 1.5203319864224305e-05
+    },
+    {
+      "bus": 10,
+      "date": "2017-03-19",
+      "max_rise_pu": 2.8016174047462705e-05,
+      "max_sag_pu": 0.00504755465589346,
+      "rise_per_household_pu": 8.727780077091185e-08,
+      "sag_per_household_pu": 1.5724469333001435e-05
+    },
+    {
+      "bus": 10,
+      "date": "2017-03-20",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.005596176813930098,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 1.7433572629065727e-05
+    },
+    {
+      "bus": 10,
+      "date": "2017-03-21",
+      "max_rise_pu": 0.0009081147090951314,
+      "max_sag_pu": 0.005596176813930098,
+      "rise_per_household_pu": 2.8290177853430885e-06,
+      "sag_per_household_pu": 1.7433572629065727e-05
+    },
+    {
+      "bus": 10,
+      "date": "2017-03-22",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.005596176813930098,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 1.7433572629065727e-05
+    },
+    {
+      "bus": 10,
+      "date": "2017-03-23",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.005596176813930098,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 1.7433572629065727e-05
+    },
+    {
+      "bus": 10,
+      "date": "2017-03-24",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.005596176813930098,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 1.7433572629065727e-05
+    },
+    {
+      "bus": 10,
+      "date": "2017-03-25",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.005383004129882463,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 1.6769483270661876e-05
+    },
+    {
+      "bus": 11,
+      "date": "2017-03-19",
+      "max_rise_pu": 0.001495025192982502,
+      "max_sag_pu": 0.003289385236386888,
+      "rise_per_household_pu": 7.364656123066513e-06,
+      "sag_per_household_pu": 1.620386815954132e-05
+    },
+    {
+      "bus": 11,
+      "date": "2017-03-20",
+      "max_rise_pu": 0.00036038765178803,
+      "max_sag_pu": 0.003647388799821405,
+      "rise_per_household_pu": 1.7753086294976848e-06,
+      "sag_per_household_pu": 1.7967432511435493e-05
+    },
+    {
+      "bus": 11,
+      "date": "2017-03-21",
+      "max_rise_pu": 0.00218778006198439,
+      "max_sag_pu": 0.003647388799821405,
+      "rise_per_household_pu": 1.0777241684652169e-05,
+      "sag_per_household_pu": 1.7967432511435493e-05
+    },
+    {
+      "bus": 11,
+      "date": "2017-03-22",
+      "max_rise_pu": 4.390430908751686e-05,
+      "max_sag_pu": 0.003647388799821405,
+      "rise_per_household_pu": 2.1627738466757072e-07,
+      "sag_per_household_pu": 1.7967432511435493e-05
+    },
+    {
+      "bus": 11,
+      "date": "2017-03-23",
+      "max_rise_pu": 0.0005507428267219616,
+      "max_sag_pu": 0.003647388799821405,
+      "rise_per_household_pu": 2.7130188508471017e-06,
+      "sag_per_household_pu": 1.7967432511435493e-05
+    },
+    {
+      "bus": 11,
+      "date": "2017-03-24",
+      "max_rise_pu": 0.0,
+      "max_sag_pu": 0.003647388799821405,
+      "rise_per_household_pu": 0.0,
+      "sag_per_household_pu": 1.7967432511435493e-05
+    },
+    {
+      "bus": 11,
+      "date": "2017-03-25",
+      "max_rise_pu": 0.0011935186466104364,
+      "max_sag_pu": 0.0035083926231102014,
+      "rise_per_household_pu": 5.879402200051411e-06,
+      "sag_per_household_pu": 1.7282722281331043e-05
+    }
+  ]
+}

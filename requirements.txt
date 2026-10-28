@@ -1,0 +1,7 @@
+pandas
+numpy
+matplotlib
+openpyxl
+xlrd
+scikit-learn==1.7.2
+pandapower==2.14.10
