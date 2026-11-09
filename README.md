@@ -26,6 +26,7 @@ single consolidated before/after comparison across all improvements:
 | Consumer reputation stays in [0,1] | 66.4% of the time (range **-1.08 to 1.00**) | **100.0%** (range 0.46-0.53) |
 | Prosumer reputation stays in [0,1] | 25.7% of the time (range **-0.89 to 1.00**) | **100.0%** (range 0.22-0.67) |
 | Learned weights, held out by participant, vs. independent voltage targets | arbitrary 0.5/0.5 | consumer: 6.8% lower MSE, within-household rank agreement +0.05 → +0.32, but between-household ranking reversed (-0.40); prosumer: 30% *worse* on unseen buses (see `results/heldout_weight_validation.json`) |
+| Network-position term (meter-estimated impedance Z, own drop Z x I_peak) | distance d unspecified | between-household rank vs. voltage sag -0.44 → +0.34 on unseen days, every robustness setting; 90% cluster CI [-0.32, +0.74] at n=8 households; Z alone +0.77 (see `experiments/network_position_experiment.py`, `results/network_position.json`) |
 | Trade-reliability archetype separation margin | 0.217 (equal weights) | **0.251** (learned weights) |
 | Blockchain cross-validation | n/a | 18/18 tests passing, Python = Solidity |
 

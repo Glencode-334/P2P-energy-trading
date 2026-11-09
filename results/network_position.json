@@ -1,0 +1,354 @@
+{
+  "experiment": {
+    "script_path": "experiments/network_position_experiment.py",
+    "executed_at_utc": "2026-10-28T15:08:26.726274+00:00"
+  },
+  "protocol": "Per household, days split in time: impedance Z estimated from the first half (calibration), all scores evaluated on the second half only. Target: measured daily voltage sag. Pooled Spearman CIs from a household-cluster bootstrap (2000 resamples).",
+  "limitations": [
+    "8 households: between-household evidence rests on 8 clusters; the cluster bootstrap CIs reflect this.",
+    "Z and the target both come from the household's voltage measurements; temporal separation prevents Z from being estimated on a scored day, but both reflect the same physical connection point.",
+    "Z alone ranks households by voltage sag; a term that includes Z partly rewards or penalizes location, which raises a fairness question for any score used in pricing.",
+    "Prosumer side not tested: the 13-bus dataset is simulated and has no voltage measurements."
+  ],
+  "min_step_A": 1.0,
+  "drop_ref_V": 3.9390574164167305,
+  "z_stability_spearman": 1.0,
+  "impedance_by_household": {
+    "1": {
+      "z_ohm": 0.2555199430199424,
+      "n_steps": 104,
+      "n_calibration_days": 7,
+      "n_evaluation_days": 8,
+      "phase": "single-phase",
+      "z_ohm_from_evaluation_period_diagnostic_only": 0.25167785234899326
+    },
+    "2": {
+      "z_ohm": 0.8402908067542242,
+      "n_steps": 62,
+      "n_calibration_days": 5,
+      "n_evaluation_days": 5,
+      "phase": "three-phase",
+      "z_ohm_from_evaluation_period_diagnostic_only": 0.8463949843260152
+    },
+    "3": {
+      "z_ohm": 0.2779655728326958,
+      "n_steps": 148,
+      "n_calibration_days": 7,
+      "n_evaluation_days": 8,
+      "phase": "single-phase",
+      "z_ohm_from_evaluation_period_diagnostic_only": 0.28646271671435686
+    },
+    "4": {
+      "z_ohm": 1.1797752808988733,
+      "n_steps": 375,
+      "n_calibration_days": 12,
+      "n_evaluation_days": 12,
+      "phase": "single-phase",
+      "z_ohm_from_evaluation_period_diagnostic_only": 1.314741035856578
+    },
+    "5": {
+      "z_ohm": 0.21702838063439253,
+      "n_steps": 71,
+      "n_calibration_days": 7,
+      "n_evaluation_days": 8,
+      "phase": "single-phase",
+      "z_ohm_from_evaluation_period_diagnostic_only": 0.23992069266007618
+    },
+    "7": {
+      "z_ohm": 0.1864605263157904,
+      "n_steps": 50,
+      "n_calibration_days": 4,
+      "n_evaluation_days": 4,
+      "phase": "single-phase",
+      "z_ohm_from_evaluation_period_diagnostic_only": 0.07818589543412618
+    },
+    "8": {
+      "z_ohm": 0.550458715596325,
+      "n_steps": 1128,
+      "n_calibration_days": 7,
+      "n_evaluation_days": 8,
+      "phase": "single-phase",
+      "z_ohm_from_evaluation_period_diagnostic_only": 0.6183442845813951
+    },
+    "9": {
+      "z_ohm": 0.7623083131557621,
+      "n_steps": 516,
+      "n_calibration_days": 7,
+      "n_evaluation_days": 7,
+      "phase": "single-phase",
+      "z_ohm_from_evaluation_period_diagnostic_only": 0.790513833992095
+    }
+  },
+  "rank_agreement": {
+    "equal_v2": {
+      "spearman_pooled": 0.22267296471242018,
+      "spearman_within_mean": 0.17542041292041297
+    },
+    "current_only_v2": {
+      "spearman_pooled": -0.43688956232288545,
+      "spearman_within_mean": 0.26089938796259904
+    },
+    "consumption_only_v2": {
+      "spearman_pooled": 0.25951653237010286,
+      "spearman_within_mean": 0.1944118381618382
+    },
+    "drop_only": {
+      "spearman_pooled": 0.3384089584234505,
+      "spearman_within_mean": 0.26089938796259904
+    },
+    "drop_plus_consumption": {
+      "spearman_pooled": 0.2717421505973882,
+      "spearman_within_mean": 0.1771686646686647
+    },
+    "location_only_diagnostic": {
+      "spearman_pooled": 0.7687268960895685,
+      "spearman_within_mean": null
+    }
+  },
+  "cluster_bootstrap_90ci": {
+    "equal_v2": {
+      "ci_5": -0.23571681672886252,
+      "ci_95": 0.5350948239291797
+    },
+    "current_only_v2": {
+      "ci_5": -0.602430130115942,
+      "ci_95": 0.22108030019366068
+    },
+    "consumption_only_v2": {
+      "ci_5": -0.19829156258054284,
+      "ci_95": 0.566749738114646
+    },
+    "drop_only": {
+      "ci_5": -0.31935405817274515,
+      "ci_95": 0.7352045409427223
+    },
+    "drop_plus_consumption": {
+      "ci_5": -0.22646953927957716,
+      "ci_95": 0.5919735471304977
+    },
+    "location_only_diagnostic": {
+      "ci_5": 0.17277773599468219,
+      "ci_95": 0.9275559907932812
+    },
+    "drop_only_minus_current_only": {
+      "ci_5": -0.17230024682443654,
+      "ci_95": 1.2175944316581464,
+      "fraction_positive": 0.8775
+    }
+  },
+  "loho_mse": {
+    "v2_learned_wc1": {
+      "n_records": 60,
+      "n_folds": 8,
+      "heldout_learned_mse": 0.1257011083778022,
+      "heldout_baseline_mse": 0.11230140553020633,
+      "heldout_reduction_pct": -11.931910187884242,
+      "folds_learned_better": 5,
+      "folds_tied": 0,
+      "weight_range_across_folds": [
+        0.61,
+        0.96
+      ],
+      "folds": [
+        {
+          "held_out": 1,
+          "n_test": 8,
+          "wc1": 0.8,
+          "train_learned_mse": 0.0835361941049515,
+          "test_learned_mse": 0.03063655798363804,
+          "test_baseline_mse": 0.04026663915731683
+        },
+        {
+          "held_out": 2,
+          "n_test": 5,
+          "wc1": 0.81,
+          "train_learned_mse": 0.08282154092718319,
+          "test_learned_mse": 0.006510318967243042,
+          "test_baseline_mse": 0.012885906737438904
+        },
+        {
+          "held_out": 3,
+          "n_test": 8,
+          "wc1": 0.6900000000000001,
+          "train_learned_mse": 0.08381973572473914,
+          "test_learned_mse": 0.03475860245459485,
+          "test_baseline_mse": 0.05478711652706449
+        },
+        {
+          "held_out": 4,
+          "n_test": 12,
+          "wc1": 0.96,
+          "train_learned_mse": 0.07539017958591214,
+          "test_learned_mse": 0.2541329651839414,
+          "test_baseline_mse": 0.17004035772669893
+        },
+        {
+          "held_out": 5,
+          "n_test": 8,
+          "wc1": 0.79,
+          "train_learned_mse": 0.06871551032745121,
+          "test_learned_mse": 0.23722729592342368,
+          "test_baseline_mse": 0.25068445432374187
+        },
+        {
+          "held_out": 7,
+          "n_test": 4,
+          "wc1": 0.96,
+          "train_learned_mse": 0.07129640140493636,
+          "test_learned_mse": 0.1596412616579059,
+          "test_baseline_mse": 0.09042750839547235
+        },
+        {
+          "held_out": 8,
+          "n_test": 8,
+          "wc1": 0.85,
+          "train_learned_mse": 0.0764483165642163,
+          "test_learned_mse": 0.07657971681288143,
+          "test_baseline_mse": 0.0731640002915297
+        },
+        {
+          "held_out": 9,
+          "n_test": 7,
+          "wc1": 0.61,
+          "train_learned_mse": 0.07401756426399773,
+          "test_learned_mse": 0.1125338419423845,
+          "test_baseline_mse": 0.1314632556322409
+        }
+      ]
+    },
+    "network_learned_w_drop": {
+      "n_records": 60,
+      "n_folds": 8,
+      "heldout_learned_mse": 0.11142546199981945,
+      "heldout_baseline_mse": 0.10714706403169902,
+      "heldout_reduction_pct": -3.993014654003657,
+      "folds_learned_better": 5,
+      "folds_tied": 0,
+      "weight_range_across_folds": [
+        0.74,
+        1.0
+      ],
+      "folds": [
+        {
+          "held_out": 1,
+          "n_test": 8,
+          "w_drop": 0.9,
+          "drop_ref": 4.193677189608611,
+          "train_learned_mse": 0.07746386809364769,
+          "test_learned_mse": 0.02296917801657407,
+          "test_baseline_mse": 0.0366268740706765
+        },
+        {
+          "held_out": 2,
+          "n_test": 5,
+          "w_drop": 0.92,
+          "drop_ref": 4.150179044073239,
+          "train_learned_mse": 0.07620439659519274,
+          "test_learned_mse": 0.004379831214998657,
+          "test_baseline_mse": 0.012358993911503942
+        },
+        {
+          "held_out": 3,
+          "n_test": 8,
+          "w_drop": 0.8200000000000001,
+          "drop_ref": 4.020192411318489,
+          "train_learned_mse": 0.07890898950877302,
+          "test_learned_mse": 0.019192203994106448,
+          "test_baseline_mse": 0.05030962730074639
+        },
+        {
+          "held_out": 4,
+          "n_test": 12,
+          "w_drop": 0.99,
+          "drop_ref": 3.410514186251254,
+          "train_learned_mse": 0.0737271102683479,
+          "test_learned_mse": 0.2185442521801829,
+          "test_baseline_mse": 0.15295501813238513
+        },
+        {
+          "held_out": 5,
+          "n_test": 8,
+          "w_drop": 0.88,
+          "drop_ref": 4.242895965905266,
+          "train_learned_mse": 0.0642404267889178,
+          "test_learned_mse": 0.2141984014797289,
+          "test_baseline_mse": 0.23911002826710526
+        },
+        {
+          "held_out": 7,
+          "n_test": 4,
+          "w_drop": 1.0,
+          "drop_ref": 4.089163768529203,
+          "train_learned_mse": 0.06514804939210234,
+          "test_learned_mse": 0.14498726026798595,
+          "test_baseline_mse": 0.08230205771091784
+        },
+        {
+          "held_out": 8,
+          "n_test": 8,
+          "w_drop": 0.98,
+          "drop_ref": 3.6913259533107734,
+          "train_learned_mse": 0.06894279659219982,
+          "test_learned_mse": 0.08474372349855513,
+          "test_baseline_mse": 0.07605674435339112
+        },
+        {
+          "held_out": 9,
+          "n_test": 7,
+          "w_drop": 0.74,
+          "drop_ref": 3.655578423506789,
+          "train_learned_mse": 0.0683505786605238,
+          "test_learned_mse": 0.10461720582404548,
+          "test_baseline_mse": 0.14079060456811066
+        }
+      ]
+    }
+  },
+  "robustness": [
+    {
+      "calib_fraction": 0.3,
+      "min_step_A": 0.5,
+      "n_records": 84,
+      "drop_only": 0.29374750050214254,
+      "current_only_v2": -0.3826461134695817,
+      "location_only_diagnostic": 0.6980325963376507
+    },
+    {
+      "calib_fraction": 0.3,
+      "min_step_A": 1.0,
+      "n_records": 84,
+      "drop_only": 0.19098194264543186,
+      "current_only_v2": -0.3826461134695817,
+      "location_only_diagnostic": 0.6636115925393423
+    },
+    {
+      "calib_fraction": 0.3,
+      "min_step_A": 2.0,
+      "error": "only 8 current steps >= 2.0 A (need 10)"
+    },
+    {
+      "calib_fraction": 0.5,
+      "min_step_A": 0.5,
+      "n_records": 60,
+      "drop_only": 0.3573591932247309,
+      "current_only_v2": -0.43688956232288545,
+      "location_only_diagnostic": 0.744031548060553
+    },
+    {
+      "calib_fraction": 0.5,
+      "min_step_A": 1.0,
+      "n_records": 60,
+      "drop_only": 0.3384089584234505,
+      "current_only_v2": -0.43688956232288545,
+      "location_only_diagnostic": 0.7687268960895685
+    },
+    {
+      "calib_fraction": 0.5,
+      "min_step_A": 2.0,
+      "n_records": 60,
+      "drop_only": 0.289505126678211,
+      "current_only_v2": -0.43688956232288545,
+      "location_only_diagnostic": 0.7687268960895685
+    }
+  ]
+}

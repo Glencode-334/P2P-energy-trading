@@ -19,6 +19,7 @@ from __future__ import annotations
 import numpy as np
 
 from src.reputation_v2 import ConsumerParamsV2, ProsumerParamsV2, consumer_score_v2, prosumer_score_v2
+from src.network_position import ConsumerParamsNetwork, consumer_score_network
 
 
 def consumer_stress_components(peak_current_A: float, daily_energy_kWh: float,
@@ -382,3 +383,53 @@ def optimize_prosumer_weights(records: list[dict], mk_safe: float,
         "baseline_loss": float(losses[np.argmin(np.abs(w_grid - 0.5))]),
         "w_grid": w_grid, "losses": losses,
     }
+
+
+# ---------------------------------------------------------------------------
+# Network-position consumer score (src/network_position.py): own voltage drop
+# Z x I_peak in place of raw peak current. Records need "z_ohm" (estimated
+# from a calibration period disjoint from the scored days) as well as the
+# usual consumer fields. drop_ref -- the neutral point of the drop term -- is
+# data-derived, so it is fit on training records only, like every other
+# threshold in this module.
+# ---------------------------------------------------------------------------
+
+def network_scores(records: list[dict], w_drop: float, benchmark_kWh: float, drop_ref: float) -> np.ndarray:
+    params = ConsumerParamsNetwork(w_drop=w_drop, w_consumption=1 - w_drop, drop_ref=drop_ref)
+    return np.array([consumer_score_network(r["peak_current_A"], r["daily_energy_kWh"], r["z_ohm"],
+                                            benchmark_kWh, params) for r in records])
+
+
+def fit_drop_ref(records: list[dict]) -> float:
+    """Population-mean own drop, mirroring reputation_v2's ip_ref (population-mean peak current)."""
+    return float(np.mean([r["z_ohm"] * r["peak_current_A"] for r in records]))
+
+
+def fit_network_weights_measured(records: list[dict], benchmark_kWh: float, keys: tuple[str, ...]) -> dict:
+    """Same contract as optimize_consumer_weights (bootstrap_pipeline-compatible)."""
+    drop_ref = fit_drop_ref(records)
+    target, _ = measured_target(records, keys)
+    w, loss, base, _ = _fit_1d(lambda w1: network_scores(records, w1, benchmark_kWh, drop_ref), target)
+    return {"w_drop": w, "w_consumption": 1 - w, "loss": loss, "baseline_loss": base}
+
+
+def cross_validate_network_weights(records: list[dict], benchmark_kWh: float, keys: tuple[str, ...],
+                                   group_key: str = "home_id") -> dict:
+    """Leave-one-group-out, as cross_validate_consumer_weights: drop_ref, the
+    target scaling and w_drop are all fit on the training households; the
+    held-out household is scored with its own z_ohm, which its own meter
+    estimated from its own calibration days."""
+    folds, sq_l, sq_b = [], [], []
+    for g, train, test in _logo_splits(records, group_key):
+        fit = fit_network_weights_measured(train, benchmark_kWh, keys)
+        drop_ref = fit_drop_ref(train)
+        _, scale = measured_target(train, keys)
+        y, _ = measured_target(test, keys, scale)
+        e_l = (network_scores(test, fit["w_drop"], benchmark_kWh, drop_ref) - y) ** 2
+        e_b = (network_scores(test, 0.5, benchmark_kWh, drop_ref) - y) ** 2
+        sq_l.append(e_l)
+        sq_b.append(e_b)
+        folds.append({"held_out": g, "n_test": len(test), "w_drop": fit["w_drop"], "drop_ref": drop_ref,
+                      "train_learned_mse": fit["loss"],
+                      "test_learned_mse": float(e_l.mean()), "test_baseline_mse": float(e_b.mean())})
+    return _summarize_folds(folds, sq_l, sq_b, "w_drop")

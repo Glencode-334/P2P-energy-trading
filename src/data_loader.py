@@ -113,12 +113,29 @@ def daily_voltage_sag(data: pd.DataFrame) -> pd.Series:
     return (by_day["v_rms"].median() - by_day["v_min"].quantile(0.01)).rename("voltage_sag_V")
 
 
+def extract_phase_voltage_current(data: pd.DataFrame) -> pd.DataFrame:
+    """Per-phase RMS voltage and current per logged interval: columns
+    timestamp, phase ("1"/"2"/"3"), v, i. Kept per phase (not averaged)
+    because network-impedance estimation (src/network_position.py) needs a
+    phase's own voltage response to that phase's own current."""
+    frames = []
+    for p in ("1", "2", "3"):
+        if f"V{p} RMS" in data.columns and f"A{p} RMS" in data.columns:
+            frames.append(pd.DataFrame({
+                "timestamp": data["timestamp"], "phase": p,
+                "v": pd.to_numeric(data[f"V{p} RMS"], errors="coerce"),
+                "i": pd.to_numeric(data[f"A{p} RMS"], errors="coerce"),
+            }))
+    return pd.concat(frames, ignore_index=True).dropna()
+
+
 @dataclass
 class ConsumerProfile:
     home_id: int
     phase: str
     daily: pd.DataFrame  # index=date, columns=[peak_current_A, mean_power_W, daily_energy_kWh, voltage_sag_V]
     samples: pd.DataFrame  # raw timestamp/current/power series
+    phase_vi: pd.DataFrame | None = None  # per-phase timestamp/phase/v/i, see extract_phase_voltage_current
 
 
 def load_consumer_profile(home_id: int, data_dir: str = CONSUMER_DIR) -> ConsumerProfile:
@@ -145,7 +162,8 @@ def load_consumer_profile(home_id: int, data_dir: str = CONSUMER_DIR) -> Consume
     # left join: adds one column, never adds, drops or reorders a day
     daily = daily.join(daily_voltage_sag(data))
 
-    return ConsumerProfile(home_id=home_id, phase=phase, daily=daily, samples=samples)
+    return ConsumerProfile(home_id=home_id, phase=phase, daily=daily, samples=samples,
+                           phase_vi=extract_phase_voltage_current(data))
 
 
 def load_all_consumer_profiles(data_dir: str = CONSUMER_DIR) -> dict[int, ConsumerProfile]:
