@@ -44,3 +44,17 @@ typechain-types/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Manuscripts -- kept local: paper, report, LaTeX source, backups
+/paper/
+*.docx
+*.pptx
+
+# Internal working notes -- superseded by README and results/
+/THESIS_REPORT.md
+/BASE_PAPER_GAP_AUDIT.md
+/PROJECT_STATE_INVENTORY.md
+/EXPERIMENT_DESIGN_GRID_IMPACT.md
+
+# Superseded result snapshot (grid_feeder_baseline_PRE_STAGE4B.json stays: a test reads it)
+/results/stage4c_primary_comparison_PRE_AUDIT.json

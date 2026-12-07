@@ -164,7 +164,7 @@ def table3_discrimination(t_result):
 def table5_trade_construct_validation(t_result):
     """
     Unlike Tables 1-4, the trade-reliability construct has no base-paper
-    equivalent to compare against -- it's a novel contribution, not a fix to
+    equivalent to compare against -- it's an extension, not a fix to
     prior art. The right evidence here is different in kind: does it behave
     correctly under controlled (synthetic, known-ground-truth) conditions,
     does it survive contact with real data, and which of its learned
@@ -251,7 +251,7 @@ def render_markdown(t1, c_result, p_result, t2, t_result, t3, t5, t4_pass, t4_ga
                       f"{p['pct_in_bounds']:.1f}% | [{p['min']:.2f}, {p['max']:.2f}] |")
     lines.append(f"\nLearned weights used above: consumer wc1={c_result['wc1']:.3f}, prosumer wp1={p_result['wp1']:.3f}.\n")
 
-    lines.append("## Table 2: Weight-learning error reduction (MSE vs. independent stress/harm proxy)\n")
+    lines.append("## Table 2: Weight-learning error reduction (in-sample MSE vs. input-derived stress/harm proxy; superseded by heldout_weight_validation.json)\n")
     lines.append("| Domain | Baseline MSE | Learned-weight MSE | Error reduction |")
     lines.append("|---|---|---|---|")
     for name, base_loss, loss, pct in t2:
@@ -274,9 +274,8 @@ def render_markdown(t1, c_result, p_result, t2, t_result, t3, t5, t4_pass, t4_ga
             lines.append(f"| `{name}` | {s['mean']:.0f} | {s['min']:.0f} | {s['max']:.0f} |")
 
     av = t5["archetype_values"]
-    lines.append("\n## Table 5: Trade-reliability construct validation (novel contribution -- no base-paper equivalent)\n")
-    lines.append("Unlike Tables 1-4, there is nothing in the base paper (or in the prior work we searched) to "
-                  "compare this construct against -- it doesn't exist elsewhere. The evidence here is therefore "
+    lines.append("\n## Table 5: Trade-reliability construct validation (no base-paper equivalent)\n")
+    lines.append("Unlike Tables 1-4, the base paper has no equivalent construct to compare against. Delivery-based reputation exists in other P2P energy-trading work (e.g. Khorasany et al., 2021), but was not re-implemented here. The evidence here is therefore "
                   "\"does it behave correctly under controlled, known-ground-truth conditions\" and \"which parts "
                   "survive statistical scrutiny,\" not a before/after comparison like Tables 1-2.\n")
     lines.append(f"**Functional correctness (synthetic archetypes, known ground truth):** reliable > "

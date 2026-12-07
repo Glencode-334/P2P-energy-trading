@@ -1,0 +1,384 @@
+{
+  "script_path": "experiments/gate_population_robustness_experiment.py",
+  "seed_rule": "60000 + 1000*population + bus",
+  "threshold": 0.5281167233807601,
+  "n_populations": 50,
+  "summary": {
+    "gate_auc": {
+      "mean": 0.9218291127944237,
+      "p5": 0.890675114392054,
+      "p95": 0.9458861817084557
+    },
+    "gate_accuracy": {
+      "mean": 0.8820689655172412,
+      "p5": 0.8510775862068966,
+      "p95": 0.9224137931034483
+    },
+    "persistence_auc": {
+      "mean": 0.8266478970106921,
+      "p5": 0.782763181492109,
+      "p95": 0.8752134263471844
+    },
+    "persistence_accuracy": {
+      "mean": 0.8554310344827587,
+      "p5": 0.8232758620689655,
+      "p95": 0.8903017241379311
+    }
+  },
+  "auc_wins": 50,
+  "accuracy_wins": 46,
+  "accuracy_ties": 2,
+  "limitation": "All populations come from the same three archetypes: stability within the simulator only.",
+  "populations": [
+    {
+      "population": 0,
+      "gate_auc": 0.9004198612632347,
+      "gate_accuracy": 0.8620689655172413,
+      "persistence_auc": 0.8094194961664841,
+      "persistence_accuracy": 0.8448275862068966
+    },
+    {
+      "population": 1,
+      "gate_auc": 0.8981278978217129,
+      "gate_accuracy": 0.8491379310344828,
+      "persistence_auc": 0.7697051876476249,
+      "persistence_accuracy": 0.8060344827586207
+    },
+    {
+      "population": 2,
+      "gate_auc": 0.9189774297558729,
+      "gate_accuracy": 0.8620689655172413,
+      "persistence_auc": 0.8106402579456472,
+      "persistence_accuracy": 0.8491379310344828
+    },
+    {
+      "population": 3,
+      "gate_auc": 0.9401041666666666,
+      "gate_accuracy": 0.896551724137931,
+      "persistence_auc": 0.8559027777777778,
+      "persistence_accuracy": 0.875
+    },
+    {
+      "population": 4,
+      "gate_auc": 0.9148563120082107,
+      "gate_accuracy": 0.8879310344827587,
+      "persistence_auc": 0.8412589804994869,
+      "persistence_accuracy": 0.8620689655172413
+    },
+    {
+      "population": 5,
+      "gate_auc": 0.9211883924458775,
+      "gate_accuracy": 0.8793103448275862,
+      "persistence_auc": 0.8076462459695993,
+      "persistence_accuracy": 0.8448275862068966
+    },
+    {
+      "population": 6,
+      "gate_auc": 0.9239682949943999,
+      "gate_accuracy": 0.8620689655172413,
+      "persistence_auc": 0.8238132161626605,
+      "persistence_accuracy": 0.8448275862068966
+    },
+    {
+      "population": 7,
+      "gate_auc": 0.9030400736987564,
+      "gate_accuracy": 0.8663793103448276,
+      "persistence_auc": 0.7969599263012438,
+      "persistence_accuracy": 0.8362068965517241
+    },
+    {
+      "population": 8,
+      "gate_auc": 0.9257579799057527,
+      "gate_accuracy": 0.8836206896551724,
+      "persistence_auc": 0.8380457010758424,
+      "persistence_accuracy": 0.8663793103448276
+    },
+    {
+      "population": 9,
+      "gate_auc": 0.9365897783808231,
+      "gate_accuracy": 0.8922413793103449,
+      "persistence_auc": 0.8111261872455903,
+      "persistence_accuracy": 0.8448275862068966
+    },
+    {
+      "population": 10,
+      "gate_auc": 0.9421075837742504,
+      "gate_accuracy": 0.9137931034482759,
+      "persistence_auc": 0.8710758377425045,
+      "persistence_accuracy": 0.8879310344827587
+    },
+    {
+      "population": 11,
+      "gate_auc": 0.9296090387374463,
+      "gate_accuracy": 0.9008620689655172,
+      "persistence_auc": 0.823170731707317,
+      "persistence_accuracy": 0.853448275862069
+    },
+    {
+      "population": 12,
+      "gate_auc": 0.9247348614437222,
+      "gate_accuracy": 0.9008620689655172,
+      "persistence_auc": 0.83450222374273,
+      "persistence_accuracy": 0.8577586206896551
+    },
+    {
+      "population": 13,
+      "gate_auc": 0.9032037239868566,
+      "gate_accuracy": 0.8706896551724138,
+      "persistence_auc": 0.8169952537422417,
+      "persistence_accuracy": 0.8491379310344828
+    },
+    {
+      "population": 14,
+      "gate_auc": 0.935820895522388,
+      "gate_accuracy": 0.8922413793103449,
+      "persistence_auc": 0.806693803708729,
+      "persistence_accuracy": 0.8448275862068966
+    },
+    {
+      "population": 15,
+      "gate_auc": 0.9145635459068295,
+      "gate_accuracy": 0.875,
+      "persistence_auc": 0.8171867933061964,
+      "persistence_accuracy": 0.853448275862069
+    },
+    {
+      "population": 16,
+      "gate_auc": 0.9284034373586613,
+      "gate_accuracy": 0.8793103448275862,
+      "persistence_auc": 0.8246494798733606,
+      "persistence_accuracy": 0.8577586206896551
+    },
+    {
+      "population": 17,
+      "gate_auc": 0.9299273904295338,
+      "gate_accuracy": 0.8879310344827587,
+      "persistence_auc": 0.8508879363135333,
+      "persistence_accuracy": 0.875
+    },
+    {
+      "population": 18,
+      "gate_auc": 0.9328580176712448,
+      "gate_accuracy": 0.8879310344827587,
+      "persistence_auc": 0.8235499956259295,
+      "persistence_accuracy": 0.853448275862069
+    },
+    {
+      "population": 19,
+      "gate_auc": 0.8758638789257283,
+      "gate_accuracy": 0.8663793103448276,
+      "persistence_auc": 0.7767474411687516,
+      "persistence_accuracy": 0.8103448275862069
+    },
+    {
+      "population": 20,
+      "gate_auc": 0.9117054932412999,
+      "gate_accuracy": 0.8620689655172413,
+      "persistence_auc": 0.7887067395264116,
+      "persistence_accuracy": 0.8362068965517241
+    },
+    {
+      "population": 21,
+      "gate_auc": 0.9325940124132894,
+      "gate_accuracy": 0.8922413793103449,
+      "persistence_auc": 0.8230193501277839,
+      "persistence_accuracy": 0.8577586206896551
+    },
+    {
+      "population": 22,
+      "gate_auc": 0.9647195657792711,
+      "gate_accuracy": 0.9439655172413793,
+      "persistence_auc": 0.9032049625226156,
+      "persistence_accuracy": 0.9181034482758621
+    },
+    {
+      "population": 23,
+      "gate_auc": 0.940250733528941,
+      "gate_accuracy": 0.853448275862069,
+      "persistence_auc": 0.84222459322486,
+      "persistence_accuracy": 0.8663793103448276
+    },
+    {
+      "population": 24,
+      "gate_auc": 0.9391093474426808,
+      "gate_accuracy": 0.9008620689655172,
+      "persistence_auc": 0.8465608465608465,
+      "persistence_accuracy": 0.8706896551724138
+    },
+    {
+      "population": 25,
+      "gate_auc": 0.9175495163519117,
+      "gate_accuracy": 0.8663793103448276,
+      "persistence_auc": 0.8046522339935513,
+      "persistence_accuracy": 0.8405172413793104
+    },
+    {
+      "population": 26,
+      "gate_auc": 0.9029831160878312,
+      "gate_accuracy": 0.8706896551724138,
+      "persistence_auc": 0.8407400927302948,
+      "persistence_accuracy": 0.8663793103448276
+    },
+    {
+      "population": 27,
+      "gate_auc": 0.8864397321428572,
+      "gate_accuracy": 0.8577586206896551,
+      "persistence_auc": 0.78125,
+      "persistence_accuracy": 0.8232758620689655
+    },
+    {
+      "population": 28,
+      "gate_auc": 0.8927269494087312,
+      "gate_accuracy": 0.8706896551724138,
+      "persistence_auc": 0.8215968702765182,
+      "persistence_accuracy": 0.8491379310344828
+    },
+    {
+      "population": 29,
+      "gate_auc": 0.9489777618364419,
+      "gate_accuracy": 0.9094827586206896,
+      "persistence_auc": 0.8366212338593974,
+      "persistence_accuracy": 0.8663793103448276
+    },
+    {
+      "population": 30,
+      "gate_auc": 0.9387630128597674,
+      "gate_accuracy": 0.9094827586206896,
+      "persistence_auc": 0.8446767561893097,
+      "persistence_accuracy": 0.8663793103448276
+    },
+    {
+      "population": 31,
+      "gate_auc": 0.9083311105183605,
+      "gate_accuracy": 0.8793103448275862,
+      "persistence_auc": 0.796790255179159,
+      "persistence_accuracy": 0.8318965517241379
+    },
+    {
+      "population": 32,
+      "gate_auc": 0.9364197530864197,
+      "gate_accuracy": 0.9051724137931034,
+      "persistence_auc": 0.8506172839506173,
+      "persistence_accuracy": 0.8706896551724138
+    },
+    {
+      "population": 33,
+      "gate_auc": 0.9130434782608696,
+      "gate_accuracy": 0.875,
+      "persistence_auc": 0.8215968702765182,
+      "persistence_accuracy": 0.8491379310344828
+    },
+    {
+      "population": 34,
+      "gate_auc": 0.8949344188150158,
+      "gate_accuracy": 0.8405172413793104,
+      "persistence_auc": 0.8185888738127544,
+      "persistence_accuracy": 0.8491379310344828
+    },
+    {
+      "population": 35,
+      "gate_auc": 0.9335456475583864,
+      "gate_accuracy": 0.9224137931034483,
+      "persistence_auc": 0.8785987261146496,
+      "persistence_accuracy": 0.8922413793103449
+    },
+    {
+      "population": 36,
+      "gate_auc": 0.9348524305555556,
+      "gate_accuracy": 0.896551724137931,
+      "persistence_auc": 0.821875,
+      "persistence_accuracy": 0.8491379310344828
+    },
+    {
+      "population": 37,
+      "gate_auc": 0.9066033469018544,
+      "gate_accuracy": 0.8663793103448276,
+      "persistence_auc": 0.800633197648123,
+      "persistence_accuracy": 0.8362068965517241
+    },
+    {
+      "population": 38,
+      "gate_auc": 0.9418402777777778,
+      "gate_accuracy": 0.9224137931034483,
+      "persistence_auc": 0.8520833333333333,
+      "persistence_accuracy": 0.875
+    },
+    {
+      "population": 39,
+      "gate_auc": 0.9289886820007303,
+      "gate_accuracy": 0.8706896551724138,
+      "persistence_auc": 0.8305951077035414,
+      "persistence_accuracy": 0.8620689655172413
+    },
+    {
+      "population": 40,
+      "gate_auc": 0.8923511477761836,
+      "gate_accuracy": 0.8577586206896551,
+      "persistence_auc": 0.78461262553802,
+      "persistence_accuracy": 0.8232758620689655
+    },
+    {
+      "population": 41,
+      "gate_auc": 0.9556764507422403,
+      "gate_accuracy": 0.9224137931034483,
+      "persistence_auc": 0.8923751686909581,
+      "persistence_accuracy": 0.9051724137931034
+    },
+    {
+      "population": 42,
+      "gate_auc": 0.9252170138888889,
+      "gate_accuracy": 0.8663793103448276,
+      "persistence_auc": 0.821875,
+      "persistence_accuracy": 0.8491379310344828
+    },
+    {
+      "population": 43,
+      "gate_auc": 0.9182774546698598,
+      "gate_accuracy": 0.875,
+      "persistence_auc": 0.8313376667807046,
+      "persistence_accuracy": 0.853448275862069
+    },
+    {
+      "population": 44,
+      "gate_auc": 0.9387607417458163,
+      "gate_accuracy": 0.8836206896551724,
+      "persistence_auc": 0.8426051560379918,
+      "persistence_accuracy": 0.8706896551724138
+    },
+    {
+      "population": 45,
+      "gate_auc": 0.8893038143504935,
+      "gate_accuracy": 0.853448275862069,
+      "persistence_auc": 0.7979016626655997,
+      "persistence_accuracy": 0.8275862068965517
+    },
+    {
+      "population": 46,
+      "gate_auc": 0.9148779364348227,
+      "gate_accuracy": 0.8448275862068966,
+      "persistence_auc": 0.8123445416858591,
+      "persistence_accuracy": 0.8448275862068966
+    },
+    {
+      "population": 47,
+      "gate_auc": 0.9320546737213405,
+      "gate_accuracy": 0.9051724137931034,
+      "persistence_auc": 0.8537037037037039,
+      "persistence_accuracy": 0.875
+    },
+    {
+      "population": 48,
+      "gate_auc": 0.9204793981278978,
+      "gate_accuracy": 0.8706896551724138,
+      "persistence_auc": 0.8477823462514216,
+      "persistence_accuracy": 0.8706896551724138
+    },
+    {
+      "population": 49,
+      "gate_auc": 0.9299560609976739,
+      "gate_accuracy": 0.8922413793103449,
+      "persistence_auc": 0.8332471784268114,
+      "persistence_accuracy": 0.8577586206896551
+    }
+  ]
+}
