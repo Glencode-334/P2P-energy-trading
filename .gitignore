@@ -58,3 +58,4 @@ desktop.ini
 
 # Superseded result snapshot (grid_feeder_baseline_PRE_STAGE4B.json stays: a test reads it)
 /results/stage4c_primary_comparison_PRE_AUDIT.json
+/REVIEW_PHASE_A_B_METHODOLOGY.md
