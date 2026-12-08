@@ -147,6 +147,8 @@ Main published results:
 | Paper figures 3-5, household-level ranks | `experiments/paper_figures_experiment.py` |
 | Predictive gate | `experiments/stage2_gate_benchmark_experiment.py` |
 | Gate over 50 fresh populations | `experiments/gate_population_robustness_experiment.py` |
+| Acceptance-rule comparison, ablation, subscription and MV/LV regime sweeps (~10 min) | `experiments/comparative_analysis_experiment.py` |
+| Journal figures | `experiments/journal_figures.py` |
 | Fulfilment and reassignment | `experiments/stage4d_subscription_sensitivity_experiment.py` |
 | Grid impact over 377 slots (~25 min) | `experiments/stage4f_population_scan_experiment.py` |
 
